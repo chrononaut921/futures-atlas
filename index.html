@@ -120,7 +120,9 @@ svg.route .edge{opacity:0}
 .qcolumn+.qcolumn{border-left:1px solid var(--line)}
 .qcolumn .qhead{display:block;padding:14px 26px 10px;font-size:11.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--soft);border-bottom:1px solid var(--line)}
 .qc{padding:22px 26px 26px!important;border:0!important;border-left:0!important}.qc+.qc{border-top:1px solid var(--line)!important}
-.qn{font:500 13px Inter,sans-serif;color:var(--rc);letter-spacing:.06em;margin-bottom:6px}
+.qn{font:600 15px Inter,sans-serif;color:var(--rc);letter-spacing:.06em;margin-bottom:6px}
+.qc:not(.open) li.xtra{display:none}#qgrid.searching li.xtra{display:list-item}#qgrid.searching .qmore{display:none}
+.qmore{all:unset;cursor:pointer;margin:8px 0 0 28px;font:500 14px Inter,sans-serif;color:var(--rc)}.qmore:hover{text-decoration:underline}.qmore:focus-visible{outline:2px solid var(--rc);outline-offset:3px}.qmore[hidden]{display:none!important}
 .qc h3 button{font:500 clamp(22px,2.1vw,28px)/1.18 var(--serif)!important}
 .qc h3 button::before{display:none!important}
 .qarr{display:inline-block;margin-left:8px;color:var(--soft);font-family:Inter,sans-serif;font-size:.7em;transition:transform .15s}.qc h3 button:hover .qarr{transform:translateX(3px);color:var(--ink)}
@@ -423,7 +425,7 @@ body:not(.sub-tools) #lab{display:none!important}
 <nav class="topbar" aria-label="Site"><div class="tbin"><a class="wm" href="#ideas">Futures Atlas</a><div class="tblinks"><a href="#ideas" data-nav="ideas">Ideas &amp; Tools</a><a href="#library" data-nav="library">Library</a><a href="#index" data-nav="index">Index</a><a href="#about" data-nav="about">About</a></div><button class="themebtn" id="themeBtn" type="button" aria-label="Switch to dark mode"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="moon" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/><g class="sun"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg></button></div></nav>
 <header class="band hero page on" id="top" data-page="ideas">
   <div class="wrap">
-    <div class="top"><p class="kicker" id="kicker">Futures Atlas · an open guide to futures studies</p><h1 class="hline" id="hline">Six questions about the future</h1>
+    <div class="top"><p class="kicker" id="kicker">An open guide to futures studies</p><h1 class="hline" id="hline">Six questions about the future</h1>
       <p class="intro" id="hintro">Every idea and method in the field, sorted by the question it helps answer. Pick a question, an idea, or start with the basics.</p>
 </div>
     <div class="controls">
@@ -1041,7 +1043,7 @@ function drawGrid(){const G=document.getElementById("qgrid");if(!G)return;
  const NUM={};[0,1].forEach(r=>[0,1,2].forEach(c=>{const k=Object.keys(COLS).find(k=>COLS[k]===c&&ROWS[k]===r);NUM[k]=r*3+c+1}));
  [0,1,2].forEach(c=>{h+=`<div class="qcolumn"><div class="qhead">${["Understand","Question","Shape"][c]}</div>`;
   [0,1].forEach(r=>{const k=Object.keys(COLS).find(k=>COLS[k]===c&&ROWS[k]===r);const ns=MN.filter(n=>n.g===k).sort((a,b)=>rank(b)-rank(a)||a.l.localeCompare(b.l));
-   h+=`<section class="qc" id="q-${k}" data-r="${k}" style="--rc:${RC[k]}"><div class="qn">0${NUM[k]}</div><h3><button data-reg="${k}">${esc(REG[k][0])}<span class="qarr" aria-hidden="true">→</span></button></h3><ul>${ns.map(n=>qrow(n,false)).join("")}</ul></section>`});
+   h+=`<section class="qc" id="q-${k}" data-r="${k}" style="--rc:${RC[k]}"><div class="qn">0${NUM[k]}</div><h3><button data-reg="${k}">${esc(REG[k][0])}<span class="qarr" aria-hidden="true">→</span></button></h3><ul>${ns.map((n,i)=>{const r=qrow(n,false);return ns.length>9&&i>=8?r.replace("<li>","<li class=\"xtra\">"):r}).join("")}</ul>${ns.length>9?`<button class="qmore" type="button" aria-expanded="false"></button>`:""}</section>`});
   h+=`</div>`});
  G.innerHTML=h+`</div>`}
 function markGrid(f){const G=document.getElementById("qgrid");if(!G)return;const q=find.value.trim().toLowerCase();
@@ -1050,9 +1052,10 @@ function markGrid(f){const G=document.getElementById("qgrid");if(!G)return;const
   b.classList.toggle("sel",id===sel);b.classList.toggle("qrel",!!sn&&id!==sel&&nb[sel]&&nb[sel].has(id));
   b.classList.toggle("hov",!!f&&id===f);b.classList.toggle("rt",!!rset&&rset.has(id));
   b.parentElement.hidden=!tOn[n.t];b.classList.toggle("dim",!!q&&!(n.l+" "+(n.s||"")).toLowerCase().includes(q))});
- G.querySelectorAll(".qc").forEach(c=>c.classList.toggle("on",String(sel)==="reg:"+c.dataset.r))}
+ G.classList.toggle("searching",!!q);G.querySelectorAll(".qc").forEach(c=>{c.classList.toggle("on",String(sel)==="reg:"+c.dataset.r);const m=c.querySelector(".qmore");if(!m)return;const x=[...c.querySelectorAll("li.xtra")].filter(li=>!li.hidden);if(x.some(li=>li.querySelector(".sel,.rt")))c.classList.add("open");const op=c.classList.contains("open");m.hidden=!x.length;m.setAttribute("aria-expanded",op);m.textContent=op?"Show fewer":`and ${x.length} more`})}
 document.getElementById("qgrid").addEventListener("click",e=>{const b=e.target.closest("button.qi");if(b){select(b.dataset.id,true);return}
  const r=e.target.closest("button[data-reg]");if(r){select("reg:"+r.dataset.reg);return}
+ const mo=e.target.closest(".qmore");if(mo){mo.closest(".qc").classList.toggle("open");markGrid();return}
  const g=e.target.closest("button[data-route-go]");if(g){setRoute(+g.dataset.routeGo);return}});
 document.getElementById("qgrid").addEventListener("mouseover",e=>{const b=e.target.closest("button.qi");document.querySelectorAll("#qgrid .qi.rel2").forEach(x=>x.classList.remove("rel2"));if(b)document.querySelectorAll("#qgrid .qi").forEach(x=>{if(nb[b.dataset.id]&&nb[b.dataset.id].has(x.dataset.id))x.classList.add("rel2")})});
 document.getElementById("qgrid").addEventListener("mouseleave",()=>document.querySelectorAll("#qgrid .qi.rel2").forEach(x=>x.classList.remove("rel2")));
