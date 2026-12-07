@@ -83,6 +83,37 @@ svg.route .edge{opacity:0}
 .views button[aria-selected=true]{background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.12)}
 #listView{height:clamp(420px,52vw,720px);overflow:auto;padding:18px 20px}
 #listView[hidden],#mapFig[hidden],#crumbs[hidden]{display:none!important}
+/* v8 audit fixes */
+.kicker{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);margin:0 0 10px}
+.hline{font-size:clamp(34px,4.4vw,56px)!important}
+.qcols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.qcolumn+.qcolumn{border-left:1px solid var(--line)}
+.qcolumn .qhead{display:block;padding:14px 26px 10px;font-size:11.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--soft);border-bottom:1px solid var(--line)}
+.qc{padding:22px 26px 26px!important;border:0!important;border-left:0!important}.qc+.qc{border-top:1px solid var(--line)!important}
+.qn{font:500 13px Inter,sans-serif;color:var(--rc);letter-spacing:.06em;margin-bottom:6px}
+.qc h3 button{font:500 clamp(22px,2.1vw,28px)/1.18 var(--serif)!important}
+.qc h3 button::before{display:none!important}
+.qarr{display:inline-block;margin-left:8px;color:var(--soft);font-family:Inter,sans-serif;font-size:.7em;transition:transform .15s}.qc h3 button:hover .qarr{transform:translateX(3px);color:var(--ink)}
+.qc h3{margin:0 0 12px!important}
+.qi.first span{font-weight:400!important}
+.qi.rt{box-shadow:inset 2px 0 0 var(--accent)}.qi.rt span{color:var(--ink)!important;font-weight:500!important}
+.atlas.pon{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(340px,400px);gap:0}
+.atlas.pon .map{border-radius:6px 0 0 6px!important}
+@media(min-width:701px){.atlas.pon .panel.drawer{position:relative!important;width:auto!important;transform:none;max-height:none!important;box-shadow:none!important;border:1px solid var(--line);border-left:0;border-radius:0 6px 6px 0!important}
+ .atlas:not(.pon) .panel.drawer{display:none}}
+.map{container-type:inline-size}
+@container (max-width:820px){.qstart{grid-template-columns:1fr auto!important}.qstart .qsh{grid-column:1/-1}.qcols{grid-template-columns:repeat(2,minmax(0,1fr))}.qcolumn:nth-child(3){grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;border-left:0;border-top:1px solid var(--line)}.qcolumn:nth-child(3) .qhead{grid-column:1/-1}.qcolumn:nth-child(3) .qc+.qc{border-top:0!important;border-left:1px solid var(--line)!important}.qc h3 button{font-size:21px!important}}
+@container (max-width:520px){.qcols{grid-template-columns:1fr}.qcolumn+.qcolumn{border-left:0;border-top:1px solid var(--line)}.qcolumn:nth-child(3){display:block}.qcolumn:nth-child(3) .qc+.qc{border-left:0!important;border-top:1px solid var(--line)!important}.qstart{grid-template-columns:1fr!important}}
+.rbar{border-top:2px solid var(--accent);padding:10px 0 12px;margin-top:44px!important;margin-bottom:12px;border-bottom:1px solid var(--line)}
+.rbt{display:flex;justify-content:space-between;gap:10px;font-size:14px}.rbt b{font:500 17px var(--serif)}.rbt span{color:var(--soft)}
+.rbar .nav{display:flex;gap:6px;margin:8px 0 4px;flex-wrap:wrap}.rbar .nav button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:6px;padding:6px 11px;font:600 13.5px Inter,sans-serif;cursor:pointer}.rbar .nav button:disabled{opacity:.4}
+.rbar .rend{border:0!important;background:none!important;color:var(--soft)!important;font-weight:500!important;text-decoration:underline;margin-left:auto}
+.rlist summary{font-size:13.5px;color:var(--soft);cursor:pointer}.rlist ol{margin:6px 0 0;padding-left:22px;font-size:14px}.rlist button{all:unset;cursor:pointer}.rlist button.cur{font-weight:700;color:var(--accent)}
+.rbar.off{font-size:14px;color:var(--soft);border-top-color:var(--line)}.rbar.off button{background:none;border:0;color:var(--accent);font:600 14px Inter,sans-serif;cursor:pointer;padding:0 4px}
+.lback{margin:-2px 0 10px;font-size:14px}.lback a{color:var(--accent);text-decoration:none;font-weight:600}.lback a:hover{text-decoration:underline}
+.key{display:inline-flex;gap:14px;align-items:center;color:var(--soft)}.key span{display:inline-flex;gap:5px;align-items:center}.key .si{width:12px;height:12px}
+body.sub-tools .kicker{display:none}
+
 /* v7 question grid */
 #mapFig,#regList,.map .legend,.map .mapbar,#crumbs{display:none!important}
 .map{background:var(--card)}
@@ -362,17 +393,17 @@ body:not(.sub-tools) #lab{display:none!important}
 <nav class="topbar" aria-label="Site"><div class="tbin"><a class="wm" href="#ideas">Futures Atlas</a><div class="tblinks"><a href="#ideas" data-nav="ideas">Ideas &amp; Tools</a><a href="#library" data-nav="library">Library</a><a href="#index" data-nav="index">Index</a><a href="#about" data-nav="about">About</a></div><button class="themebtn" id="themeBtn" type="button" aria-label="Switch to dark mode"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="moon" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/><g class="sun"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg></button></div></nav>
 <header class="band hero page on" id="top" data-page="ideas">
   <div class="wrap">
-    <div class="top"><h1 class="hline">How do we think about the future?</h1>
-      <p class="intro">The ideas and methods of futures studies, how they connect, and tools to try.</p>
+    <div class="top"><p class="kicker" id="kicker">Futures Atlas · an open guide to futures studies</p><h1 class="hline" id="hline">Six questions about the future</h1>
+      <p class="intro" id="hintro">Every idea and method in the field, sorted by the question it helps answer. Pick a question, an idea, or start with the basics.</p>
 </div>
     <div class="controls">
       <div class="views" role="tablist" id="subsw"><button role="tab" aria-selected="true" data-s="ideas">Ideas</button><button role="tab" aria-selected="false" data-s="tools">Tools</button></div><div class="views" id="views" hidden><button data-v="map" aria-selected="true">Map</button></div>
-      <input id="find" class="ionly" type="search" placeholder="Search ideas, methods, people" aria-label="Search the atlas">
+      <input id="find" class="ionly" type="search" placeholder="Search the atlas" aria-label="Search the atlas">
       <button class="startlink ionly" id="startLink" hidden>New here? Start with the basics →</button><div class="menus ionly">
         <div class="menu" hidden><button class="mbtn primary" id="routeBtn" aria-expanded="false" aria-controls="routeMenu">Guided routes</button>
           <div class="pop" id="routeMenu" hidden><p class="pophead">Follow a path through the field</p><div id="routes"></div></div></div>
         <div class="menu"><button class="mbtn" id="filterBtn" aria-expanded="false" aria-controls="filterMenu">Filter</button>
-          <div class="pop right" id="filterMenu" hidden><p class="pophead">Show these kinds of point</p><div class="chiprow" id="types"></div></div></div>
+          <div class="pop right" id="filterMenu" hidden><p class="pophead">Show</p><div class="chiprow" id="types"></div></div></div>
       </div>
     </div>
     <div class="atlas">
@@ -384,7 +415,7 @@ body:not(.sub-tools) #lab{display:none!important}
       </div>
       <aside class="panel" id="panel" aria-live="polite"></aside>
     </div>
-    <p class="mapfoot ionly"><span id="counts"></span><span class="ver">v1 · <a href="#about">Corrections welcome</a></span></p>
+    <p class="mapfoot ionly"><span id="counts"></span><span class="key" id="typeKey"></span><span class="ver">v1 · <a href="#about">Corrections welcome</a></span></p>
   </div>
 </header>
 
@@ -512,7 +543,7 @@ body:not(.sub-tools) #lab{display:none!important}
 .ex{margin:0}.ex b{color:var(--coral)}
 .mini{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin-top:14px}
 .mini div{border-radius:12px;padding:12px 14px;font-size:15px}
-.mini .tr{background:var(--ultra);color:#fff}.mini .wo{background:var(--pale)}
+.mini .tr{background:none;border-top:2px solid var(--accent)!important;border-radius:0!important;padding:12px 0!important}.mini .wo{background:none;border-top:2px solid var(--line)!important;border-radius:0!important;padding:12px 0!important}
 .mini b{display:block;font-family:var(--serif);font-size:16px;margin-bottom:4px}
 .src{font-size:13px;color:var(--soft);margin-top:12px}
 </style>
@@ -564,7 +595,7 @@ body:not(.sub-tools) #lab{display:none!important}
 </style>
 <div class="page" data-page="about">
 <section class="band about"><div class="wrap"><h2 class="ptitle">About</h2><p class="intro">Futures Atlas is an independent, non-commercial guide to futures studies. It collects ideas, methods, publications and organisations from across the field and credits each one to its source. It does not promote any single school, company or practitioner.</p>
-<div class="howgrid"><div><h3>How entries are chosen</h3><p>Ideas and methods are included when they recur in the field's literature and can be traced to a published source. Organisations get one entry each; in-house corporate labs are left out. Coverage is deliberately plural and still uneven: Europe and North America are over-represented.</p></div><div><h3>How the map is organised</h3><p>The six areas of the map are a teaching device, not the official classification of the field. They draw on Sohail Inayatullah's four approaches to futures (predictive, interpretive, critical and participatory), Richard Slaughter's and Jennifer Gidley's integral futures, and the more recent turn to design and experience. Many ideas belong to more than one area.</p></div><div><h3>Examples</h3><p>Worked examples in the Methods section were written for Futures Atlas to show how a tool is used. They are not case studies. Where a real case exists, it is cited as such.</p></div></div></div></section>
+<div class="howgrid"><div><h3>How entries are chosen</h3><p>Ideas and methods are included when they recur in the field's literature and can be traced to a published source. Organisations get one entry each; in-house corporate labs are left out. Coverage is deliberately plural and still uneven: Europe and North America are over-represented.</p></div><div><h3>How the six questions are chosen</h3><p>The six questions are a teaching device, not the official classification of the field. They follow Jennifer Gidley's five approaches to futures studies (predictive-empirical, cultural-interpretive, critical, prospective-participatory and integral), which build on Sohail Inayatullah's four, plus design and experiential futures. Many ideas belong to more than one question.</p></div><div><h3>Examples</h3><p>Worked examples in Tools were written for Futures Atlas to show how a tool is used. They are not case studies. Where a real case exists, it is cited as such.</p></div></div></div></section>
 <section class="band contrib" id="contribute">
   <div class="wrap">
     <h3 class="h2s">Help improve the atlas</h3>
@@ -589,7 +620,7 @@ body:not(.sub-tools) #lab{display:none!important}
     <div class="head"><h2 style="font-size:clamp(28px,3.6vw,40px)">Sources &amp; scope</h2></div>
     <div><h3>Where the content comes from</h3><p>Concepts from the critical tradition are summarised in our own words from the <i>Knowledge Base of Futures Studies 2026</i> (KBFS), published free by the World Futures Studies Federation. Everything beyond KBFS names its own source, with a link wherever one exists. No text or figures are reproduced.</p><p><a href="https://wfsf.org/2026/11/knowledge-base-of-futures-studies/">Read KBFS 2026 at wfsf.org</a></p></div>
     <div><h3>What this is, and isn't</h3><p>An independent, non-commercial learning resource. It is not affiliated with or endorsed by WFSF or any author listed, and it has not yet been reviewed by people from the field. Summaries and "why it matters" notes are editorial. Treat the atlas as a way into the original authors, never a replacement for them.</p></div>
-    <div><h3>Known gaps</h3><p>Latin American prospectiva appears as one point; the chapters of KBFS Volume 4 are not yet mapped individually. Futures traditions from Asia, Africa and the Middle East are thin, and so are futures from disability and youth perspectives. Some points cite a work rather than a linked page. Corrections and suggestions are welcome.</p></div>
+    <div><h3>Known gaps</h3><p>Latin American prospectiva appears as one entry; the chapters of KBFS Volume 4 are not yet mapped individually. Futures traditions from Asia, Africa and the Middle East are thin, and so are futures from disability and youth perspectives. Some entries cite a work rather than a linked page. Corrections and suggestions are welcome.</p></div>
     <div class="credit"><span>Made by Cristian Boscheri – <a href="https://timescaping.nl" target="_blank" rel="noopener">Timescaping</a></span><span>Directory and links last checked: December 2026</span></div>
   </div>
 </footer>
@@ -874,8 +905,9 @@ function panelRegion(k){const ns=MN.filter(n=>n.g===k).sort((a,b)=>a.l.localeCom
  return `<div class="pills"><span class="pill" style="color:${RC[k]}">Region</span><span class="pill">${esc(REG[k][1])}</span></div><h2>${esc(REG[k][0])}</h2><p class="sum">${esc(RQ[k])}</p>
  <h3>${ns.length} points here</h3><div class="conn">${ns.map(btn).join("")}</div>`}
 function renderPanel(){
- let rb="";if(route>=0){const R=ROUTES[route];rb=`<div class="rbox"><b>${esc(R.n)}</b><p>${esc(R.d)}</p><ol>${R.p.map((id,i)=>`<li><button data-step="${i}" class="${i===rstep?"cur":""}">${esc(byId[id].l)}</button></li>`).join("")}</ol>
-  <div class="nav"><button data-rnav="-1" ${rstep===0?"disabled":""}>Previous</button><button data-rnav="1" ${rstep===R.p.length-1?"disabled":""}>Next stop</button><button data-rnav="x">End route</button></div></div>`}
+ let rb="";if(route>=0){const R=ROUTES[route],on=R.p.indexOf(sel);
+  rb=on>=0?`<div class="rbar"><div class="rbt"><b>${esc(R.n)}</b><span>Stop ${on+1} of ${R.p.length}</span></div><div class="nav"><button data-rnav="-1" ${on===0?"disabled":""}>← Previous</button><button data-rnav="1" ${on===R.p.length-1?"disabled":""}>Next stop →</button><button class="rend" data-rnav="x">End route</button></div><details class="rlist"><summary>All stops</summary><ol>${R.p.map((id,i)=>`<li><button data-step="${i}" class="${i===on?"cur":""}">${esc(byId[id].l)}</button></li>`).join("")}</ol></details></div>`
+  :`<div class="rbar off"><span>You left the route <b>${esc(R.n)}</b>.</span> <button data-step="${rstep}">Resume at stop ${rstep+1} →</button> <button class="rend" data-rnav="x">End route</button></div>`}
  const top=`<span class="grab"></span><button class="sheetclose">Close</button>`+rb;
  if(sel==="new"){panel.innerHTML=top+panelNew();return}
  if(sel==="reg:all"){panel.innerHTML=top+panelRegions();return}
@@ -897,7 +929,8 @@ function renderPanel(){
   <h3>Source</h3><p class="read">${esc(n.r)}${n.u?`<br><a href="${esc(n.u)}" target="_blank" rel="noopener">Open the source</a>`:""}</p>
   ${(()=>{const rs=libFor(n.id);return rs.length?`<h3>Read, learn, join</h3><div class="res">${rs.map(r=>`<button data-lib="${r.id}"><b>${esc(r.l)}</b><span>${esc(r.f||"")}</span></button>`).join("")}</div>`:""})()}
   ${labI>=0?`<button class="go" data-lab="${labI}">Use this tool</button>`:""}`}
-function select(id,keepZoom){sel=id;if(location.hash.startsWith("#idea")||location.hash===""||location.hash==="#ideas")history.replaceState(null,"","#idea/"+id);store.set("sel",id);renderPanel();mark();renderCrumbs();openSheet();if(view!=="map")renderList();
+function hashFor(id){return id==="new"?"#ideas":String(id).startsWith("reg:")?"#q/"+id.slice(4):"#idea/"+id}
+function select(id,keepZoom){sel=id;if(/^#(idea|q\/|ideas$)/.test(location.hash)||location.hash==="")history.replaceState(null,"",hashFor(id));store.set("sel",id);renderPanel();mark();renderCrumbs();openSheet();if(view!=="map")renderList();
  if(String(id).startsWith("reg:")){const k=id.slice(4);if(k!=="all"&&view==="map")zoomTo(k);return}
  const n=byId[id];if(n&&onMap(n)&&!keepZoom&&zoomReg&&n.g!==zoomReg)zoomTo(n.g)}
 
@@ -967,20 +1000,22 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape")closeMenus()});
 /* phone: panel as a bottom sheet */
 const mqSheet=matchMedia("(max-width:700px)");let sheetReady=false;
 function setupSheet(){panel.classList.toggle("sheet",mqSheet.matches);panel.classList.toggle("drawer",!mqSheet.matches)}
-function openSheet(){if(sheetReady)panel.classList.add("open")}
+function openSheet(){if(sheetReady){panel.classList.add("open");document.querySelector(".atlas").classList.add("pon")}}
 mqSheet.addEventListener("change",setupSheet);setupSheet();
-panel.addEventListener("click",e=>{if(e.target.closest(".sheetclose"))panel.classList.remove("open")});
+panel.addEventListener("click",e=>{if(e.target.closest(".sheetclose")){panel.classList.remove("open");document.querySelector(".atlas").classList.remove("pon");history.replaceState(null,"","#ideas")}});
 
 /* ---------- v7: the question grid (named lists instead of dots) ---------- */
 const QORDER=[0,1].flatMap(r=>[0,1,2].map(c=>Object.keys(COLS).find(k=>COLS[k]===c&&ROWS[k]===r)));
 const rank=n=>(n.m?100:0)+(LM.has(n.id)?50:0)+nb[n.id].size;
 function qrow(n,first){return `<li><button class="qi${first?" first":""}" data-id="${n.id}" style="--rc:${RC[n.g]||"var(--ink)"}" title="${esc(TYP[n.t][0])}">${shapeIcon(n.t)}<span>${esc(n.l)}</span></button></li>`}
 function drawGrid(){const G=document.getElementById("qgrid");if(!G)return;
- const core=["cone","tenets","vsforecast"].map(id=>byId[id]);
- let h=`<div class="qstart"><div class="qsh"><b>Start here</b><span>${esc(RQ.core)}</span></div><ul>${core.map((n,i)=>qrow(n,false)).join("")}</ul><button class="qroute" data-route-go="0">Take the guided route →</button></div>`;
- h+=`<div class="qhead">${["Understand","Question","Shape"].map(t=>`<span>${t}</span>`).join("")}</div><div class="qcells">`;
- QORDER.forEach(k=>{const ns=MN.filter(n=>n.g===k).sort((a,b)=>rank(b)-rank(a)||a.l.localeCompare(b.l));
-  h+=`<section class="qc" data-r="${k}" style="--rc:${RC[k]}"><span class="qcol">${["Understand","Question","Shape"][COLS[k]]}</span><h3><button data-reg="${k}">${esc(REG[k][0])}</button></h3><ul>${ns.map((n,i)=>qrow(n,i===0)).join("")}</ul></section>`});
+ const core=["cone","tenets","vsforecast"].map(id=>byId[id]);let num=0;
+ let h=`<div class="qstart"><div class="qsh"><b>Start here</b><span>${esc(RQ.core)}</span></div><ul>${core.map(n=>qrow(n,false)).join("")}</ul><button class="qroute" data-route-go="0">Take the guided route →</button></div><div class="qcols">`;
+ const NUM={};[0,1].forEach(r=>[0,1,2].forEach(c=>{const k=Object.keys(COLS).find(k=>COLS[k]===c&&ROWS[k]===r);NUM[k]=r*3+c+1}));
+ [0,1,2].forEach(c=>{h+=`<div class="qcolumn"><div class="qhead">${["Understand","Question","Shape"][c]}</div>`;
+  [0,1].forEach(r=>{const k=Object.keys(COLS).find(k=>COLS[k]===c&&ROWS[k]===r);const ns=MN.filter(n=>n.g===k).sort((a,b)=>rank(b)-rank(a)||a.l.localeCompare(b.l));
+   h+=`<section class="qc" id="q-${k}" data-r="${k}" style="--rc:${RC[k]}"><div class="qn">0${NUM[k]}</div><h3><button data-reg="${k}">${esc(REG[k][0])}<span class="qarr" aria-hidden="true">→</span></button></h3><ul>${ns.map(n=>qrow(n,false)).join("")}</ul></section>`});
+  h+=`</div>`});
  G.innerHTML=h+`</div>`}
 function markGrid(f){const G=document.getElementById("qgrid");if(!G)return;const q=find.value.trim().toLowerCase();
  const rset=route>=0?new Set(ROUTES[route].p):null,sn=byId[sel];
@@ -1017,7 +1052,7 @@ parts:[
 try:"Take one issue you care about (the future of public libraries, say) and write one line per pillar. Six lines, ten minutes.",
 weak:"It looks linear, but real projects loop back. And it's one author's framework, so other schools would order things differently.",draw:drawPillars},
 
-{id:"triangle",name:"Futures triangle",tag:"Three forces pull on every future: images, drivers and the dead weight of history. The plausible future sits where they meet.",src:"Vol 1 Ch 3 (Inayatullah). Topic examples are mine.",topics:["Live performance","Education"],
+{id:"triangle",name:"Futures triangle",tag:"Three forces pull on every future: images, drivers and the dead weight of history. The plausible future sits where they meet.",src:"Vol 1 Ch 3 (Inayatullah). Topic examples were written for Futures Atlas.",topics:["Live performance","Education"],
 parts:[
 {n:"Pull",d:"Images of the future that draw people forward. Every organisation holds several competing images. Inayatullah names five archetypes found worldwide: endless progress, collapse, Gaia (repair and partnership), borderless globalism, and back to simpler times.",q:"Which images of the future are pulling us, and whose are they?",ex:["Immersive shows that mix the physical and virtual; performers as community hosts; AI co-performers.","AI tutors for every child; school as a community hub rather than a building for lessons."]},
 {n:"Push",d:"Measurable drivers and trends already changing things, like an ageing population or climate change.",q:"Which trends are already moving, whatever we want?",ex:["Ageing audiences, cheap AI-generated video, rising venue costs, everything going to streaming.","Teacher shortages; AI in every student's pocket; more adult learners."]},
@@ -1026,7 +1061,7 @@ parts:[
 try:"Draw a triangle for an organisation or field you know. What pulls it, what pushes it, what weighs it down?",
 weak:"The forces aren't independent: a strong push can create its own pull. Treat the triangle as a conversation starter, not a model.",draw:drawTriangle},
 
-{id:"cla",name:"Causal layered analysis",tag:"Read any issue at four depths. Fixes at the top are fast and shallow; change at the bottom is slow and lasting.",src:"Vol 1 Ch 3 (Inayatullah). Health and policing are his examples; the AI example is mine.",topics:["Health care","Policing","AI and creative work"],
+{id:"cla",name:"Causal layered analysis",tag:"Read any issue at four depths. Fixes at the top are fast and shallow; change at the bottom is slow and lasting.",src:"Vol 1 Ch 3 (Inayatullah). Health and policing are his examples; the AI example was written for Futures Atlas.",topics:["Health care","Policing","AI and creative work"],
 parts:[
 {n:"Litany",d:"The headlines and data: the way things officially are. Solutions here are short-term and easy to grasp.",q:"What does the news say, and what quick fix is proposed?",ex:["High rates of medical mistakes. Fix: more training for doctors.","Crime is up. Fix: more police.","'AI will replace artists.' Fix: label AI-made content."]},
 {n:"System",d:"The social, economic and political causes behind the headline. Solutions redesign the system to work better.",q:"What structures produce this?",ex:["Poor communication between staff, hospital design, misdiagnosis. Fix: connected systems, safer hospitals.","Unsafe streets. Fix: redesign cities with lighting, community policing, cameras.","Platforms reward volume; models trained without consent. Fix: licensing and provenance standards."]},
@@ -1064,7 +1099,7 @@ parts:[
 try:"Pick one field you know well. Which shape fits its last 100 years? Which shape would you bet on for the next 100?",
 weak:"Patterns are easier to see in hindsight. Any of these shapes can be made to fit the same history, so be suspicious when one fits too neatly.",draw:drawMacro},
 
-{id:"tom",name:"Three Tomorrows",tag:"Three ranges of the future, each needing a different way of thinking. The further out, the more your own mind gets in the way.",src:"Vol 2 Ch 8 (Serra del Pino) and Vol 3 (Mayo), building on Sardar and Sweeney. AI examples are mine.",
+{id:"tom",name:"Three Tomorrows",tag:"Three ranges of the future, each needing a different way of thinking. The further out, the more your own mind gets in the way.",src:"Vol 2 Ch 8 (Serra del Pino) and Vol 3 (Mayo), building on Sardar and Sweeney. AI examples were written for Futures Atlas.",
 parts:[
 {n:"Extended present",d:"Change you can see and extend from today's indicators. Serra del Pino's starter questions: what do we know, what don't we know, so what must we learn?",q:"What do we know, not know, and need to learn?",ex:"AI tools spreading through offices; measurable shifts in which jobs change."},
 {n:"Familiar futures",d:"The working assumption now is that the future will be different and new, so we can no longer tell which direction change will take. Often shaped by images we already carry, from science fiction to corporate visions.",q:"Which futures do we already half-expect, and where do those images come from?",ex:"Robots taking jobs; superintelligence from the films. Familiar because we've seen them."},
@@ -1282,7 +1317,8 @@ function drawCards(Wd,H,n){const f=F.find(x=>x.id==="artefact"),fs=n?11:13,cw=Ma
 function drawLab(){const Wd=lsvg.clientWidth,H=lsvg.clientHeight;if(!Wd||!H)return;lsvg.innerHTML=F[lf].draw(Wd,H,Wd<520);lsvg.setAttribute("aria-label",F[lf].name+" diagram")}
 function renderLab(){const f=F[lf],p=f.parts[lp],ex=Array.isArray(p.ex)?p.ex[lt]:p.ex;
  lchips.innerHTML=LABTASK.map(([t,ids])=>`<div class="lg"><h4>${esc(t)}</h4><div class="lgc">${ids.map(id=>{const i=F.findIndex(x=>x.id===id),x=F[i];return `<button aria-pressed="${i===lf}" data-f="${i}" style="--rc:${RC[LABMETA[id][0]]}" title="${esc(LABMETA[id][1])}"><i class="rdot"></i>${x.name}</button>`}).join("")}</div></div>`).join("");
- linfo.innerHTML=`<h2 class="lname">${f.name}</h2><p class="ltag">${LABMETA[f.id][1]}. ${f.tag}</p>
+ const idn=N.find(n=>n.lab===f.id);
+ linfo.innerHTML=`<h2 class="lname">${f.name}</h2>${idn?`<p class="lback"><a href="#idea/${idn.id}">About the idea: ${esc(idn.l)} →</a></p>`:""}<p class="ltag">${LABMETA[f.id][1]}. ${f.tag}</p>
   <div class="pchips">${f.parts.map((x,i)=>`<button aria-pressed="${i===lp}" data-p="${i}">${x.n}</button>`).join("")}</div>
   <div class="pbox"><h3>${p.n}</h3><p>${p.d}</p><p class="ask"><span>The question it asks</span>${p.q}</p>
   ${f.topics?`<div class="topics">Example topic: ${f.topics.map((t,i)=>`<button aria-pressed="${i===lt}" data-t="${i}">${t}</button>`).join("")}</div>`:""}
@@ -1491,13 +1527,14 @@ drawMap();drawGrid();markGrid();renderPanel();resize();renderCrumbs();sheetReady
 document.getElementById("startLink").addEventListener("click",()=>{select("new");zoomTo(null)});
 /* counts + phone list of the six questions */
 {const nI=MN.filter(n=>n.t!=="M").length,nM=MN.filter(n=>n.t==="M").length,nP=N.filter(n=>n.t==="T").length;
- document.getElementById("counts").innerHTML=[[`${nI} ideas`,"#index"],[`${nM} methods`,"#index"],[`${F.length} tools`,"#tools"],[`${LIB.length} resources`,"#library"],[`${nP} people`,"#index"]].map(([t,u])=>`<a href="${u}">${t}</a>`).join('<span class="dotsep">·</span>');
+ document.getElementById("counts").innerHTML=[[`${nI} ideas`,"#index/idea"],[`${nM} methods`,"#index/method"],[`${F.length} tools`,"#tools"],[`${LIB.length} resources`,"#library"],[`${nP} people`,"#index/person"]].map(([t,u])=>`<a href="${u}">${t}</a>`).join('<span class="dotsep">·</span>');
  const rl=document.getElementById("regList");
  rl.innerHTML=["likely","whole","together","images","whose","tangible"].map(k=>`<button data-zoom="${k}" style="--rc:${RC[k]}"><b><i></i>${esc(REG[k][0])}</b><span>${MN.filter(n=>n.g===k).length} ideas and methods · ${esc(REG[k][1])}</span></button>`).join("")+`<button class="showmap" data-showmap="1">Show the map instead</button>`;
  rl.addEventListener("click",e=>{const z=e.target.closest("button[data-zoom]");if(z){select("reg:"+z.dataset.zoom);return}if(e.target.closest("[data-showmap]")){rl.closest(".map").classList.add("showmap");rl.hidden=true;requestAnimationFrame(resize)}})}
+document.getElementById("typeKey").innerHTML=["I","M","D","P"].map(k=>`<span>${shapeIcon(k)}${TYP[k][0]}</span>`).join("");
 /* Ideas | Tools switch */
 let sub="ideas";
-function setSub(s){sub=s;document.body.classList.toggle("sub-tools",s==="tools");document.querySelectorAll("#subsw button").forEach(b=>b.setAttribute("aria-selected",b.dataset.s===s));
+function setSub(s){sub=s;const H=document.getElementById("hline"),P=document.getElementById("hintro");if(s==="tools"){H.textContent="Tools";P.textContent="Sixteen widely used futures tools, explained step by step."}else{H.textContent="Six questions about the future";P.textContent="Every idea and method in the field, sorted by the question it helps answer. Pick a question, an idea, or start with the basics."}document.body.classList.toggle("sub-tools",s==="tools");document.querySelectorAll("#subsw button").forEach(b=>b.setAttribute("aria-selected",b.dataset.s===s));
  if(s==="ideas")requestAnimationFrame(resize);else requestAnimationFrame(drawLab)}
 document.getElementById("subsw").addEventListener("click",e=>{const b=e.target.closest("button[data-s]");if(b)location.hash=b.dataset.s==="tools"?"#tool/"+F[lf].id:(sel&&byId[sel]?"#idea/"+sel:"#ideas")});
 /* Library: List | World */
@@ -1528,7 +1565,7 @@ ixLetters.addEventListener("click",e=>{const a=e.target.closest("a[data-jump]");
 ixList.addEventListener("click",e=>{const b=e.target.closest("button[data-id],button[data-lib]");if(!b)return;if(b.dataset.id)location.hash="#idea/"+b.dataset.id;else goLib(b.dataset.lib)});
 renderIndex();
 /* pages */
-const PAGES=["ideas","library","index","about"],ALIAS={"":"ideas",top:"ideas",atlas:"ideas",idea:"ideas",tools:"ideas",tool:"ideas",lab:"ideas",method:"ideas",methods:"ideas",directory:"library",sources:"about",contribute:"about"};
+const PAGES=["ideas","library","index","about"],ALIAS={"":"ideas",q:"ideas",top:"ideas",atlas:"ideas",idea:"ideas",tools:"ideas",tool:"ideas",lab:"ideas",method:"ideas",methods:"ideas",directory:"library",sources:"about",contribute:"about"};
 let curPage=null;
 function route_(){const raw=decodeURIComponent(location.hash.slice(1)),[p,arg]=raw.split("/");let pg=ALIAS[p]!==undefined?ALIAS[p]:p;if(!PAGES.includes(pg))pg="ideas";
  const changed=pg!==curPage;curPage=pg;
@@ -1537,7 +1574,8 @@ function route_(){const raw=decodeURIComponent(location.hash.slice(1)),[p,arg]=r
  document.title=pg==="ideas"?"Futures Atlas":({library:"Library",index:"Index",about:"About"})[pg]+" · Futures Atlas";
  if(pg==="ideas"){const tools=["tools","tool","lab","method","methods"].includes(p);
   if(tools){const i=arg?F.findIndex(f=>f.id===arg):-1;if(i>=0&&i!==lf)setLab(i,0);setSub("tools")}
-  else{setSub("ideas");if(p==="idea"&&byId[arg]&&sel!==arg)select(arg)}}
+  else{setSub("ideas");if(p==="idea"&&byId[arg]&&sel!==arg)select(arg);if(p==="q"&&COLS[arg]!==undefined&&sel!=="reg:"+arg)select("reg:"+arg)}}
+ if(pg==="index"){const t=IXT[arg]?arg:"all";if(t!==ixk||changed){ixk=t;ixTypes.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.k===ixk));renderIndex()}}
  if(pg==="library")setLibView(arg==="world"||p==="directory"&&arg==="where"?"world":"list");
  if(changed&&!(pg==="ideas"&&p==="idea"))window.scrollTo(0,0)}
 window.addEventListener("hashchange",route_);
