@@ -83,6 +83,37 @@ svg.route .edge{opacity:0}
 .views button[aria-selected=true]{background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.12)}
 #listView{height:clamp(420px,52vw,720px);overflow:auto;padding:18px 20px}
 #listView[hidden],#mapFig[hidden],#crumbs[hidden]{display:none!important}
+/* v7 question grid */
+#mapFig,#regList,.map .legend,.map .mapbar,#crumbs{display:none!important}
+.map{background:var(--card)}
+.qgrid{padding:0}
+.qstart{display:grid;grid-template-columns:minmax(200px,1fr) 2fr auto;gap:10px 24px;align-items:center;padding:18px 22px;background:var(--pale);border-bottom:1px solid var(--line)}
+.qsh b{display:block;font:500 21px var(--serif)}.qsh span{display:block;font-size:13.5px;color:var(--soft);line-height:1.4;margin-top:2px}
+.qstart ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 22px}
+.qroute{background:none;border:0;padding:0;color:var(--accent);font:600 15px Inter,sans-serif;cursor:pointer;white-space:nowrap}.qroute:hover{text-decoration:underline}
+.qhead{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--line)}
+.qhead span{padding:12px 22px 10px;font-size:11.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--soft)}
+.qcells{display:grid;grid-template-columns:repeat(3,1fr)}
+.qc{padding:20px 22px 22px;border-bottom:1px solid var(--line)}.qc:not(:nth-child(3n+1)){border-left:1px solid var(--line)}
+.qc:nth-last-child(-n+3){border-bottom:0}
+.qcol{display:none}
+.qc h3{margin:0 0 10px}.qc h3 button{all:unset;cursor:pointer;font:500 21px/1.25 var(--serif);color:var(--ink);display:block}
+.qc h3 button::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--rc);margin-right:9px;vertical-align:2px}
+.qc h3 button:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}.qc.on h3 button{text-decoration:underline}
+.qc ul,.qstart ul{list-style:none;margin:0;padding:0}
+.qi{all:unset;box-sizing:border-box;display:flex;align-items:flex-start;gap:9px;width:100%;padding:4px 8px;margin:0 -8px;border-radius:4px;cursor:pointer;font-size:15px;line-height:1.35;color:var(--ink)}
+.qstart .qi{width:auto;margin:0;padding:4px 6px}
+.qi .si{width:13px;height:13px;flex:none;margin-top:3px;color:var(--rc);opacity:.8}
+.qi.first span{font-weight:600}
+.qi:hover,.qi.hov{background:color-mix(in srgb,var(--rc) 9%,transparent)}
+.qi:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
+.qi.sel{background:color-mix(in srgb,var(--rc) 16%,transparent);font-weight:600}
+.qi.qrel span,.qi.rel2 span{text-decoration:underline;text-decoration-color:var(--rc);text-decoration-thickness:2px;text-underline-offset:3px}
+.qi.rt span{color:var(--accent);font-weight:600}
+.qi.dim{opacity:.28}
+@media(max-width:900px){.qstart{grid-template-columns:1fr}.qhead{display:none}.qcells{grid-template-columns:1fr}.qc{border-left:0!important;border-bottom:1px solid var(--line)!important}.qc:last-child{border-bottom:0!important}.qcol{display:block;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin-bottom:4px}}
+@media(min-width:901px) and (max-width:1180px){.qc h3 button{font-size:18.5px}.qi{font-size:14.5px}}
+
 /* v6 step 2: light panel, quiet controls */
 .panel{padding:26px 28px!important}
 .panel .pills{gap:4px 14px;margin-bottom:4px}.pill.rp{border:0!important;background:none!important;padding:0!important;color:var(--soft)!important;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line)}
@@ -337,7 +368,7 @@ body:not(.sub-tools) #lab{display:none!important}
     <div class="controls">
       <div class="views" role="tablist" id="subsw"><button role="tab" aria-selected="true" data-s="ideas">Ideas</button><button role="tab" aria-selected="false" data-s="tools">Tools</button></div><div class="views" id="views" hidden><button data-v="map" aria-selected="true">Map</button></div>
       <input id="find" class="ionly" type="search" placeholder="Search ideas, methods, people" aria-label="Search the atlas">
-      <button class="startlink ionly" id="startLink">New here? Start with the basics →</button><div class="menus ionly">
+      <button class="startlink ionly" id="startLink" hidden>New here? Start with the basics →</button><div class="menus ionly">
         <div class="menu" hidden><button class="mbtn primary" id="routeBtn" aria-expanded="false" aria-controls="routeMenu">Guided routes</button>
           <div class="pop" id="routeMenu" hidden><p class="pophead">Follow a path through the field</p><div id="routes"></div></div></div>
         <div class="menu"><button class="mbtn" id="filterBtn" aria-expanded="false" aria-controls="filterMenu">Filter</button>
@@ -347,7 +378,7 @@ body:not(.sub-tools) #lab{display:none!important}
     <div class="atlas">
       <div class="map">
         <div class="mapbar" id="crumbs" aria-label="You are here"></div>
-        <div class="reglist" id="regList"></div><div class="fig" id="mapFig"><svg id="mapSvg" role="group" aria-label="Map of futures studies"></svg></div>
+        <div id="qgrid" class="qgrid"></div><div class="reglist" id="regList" hidden></div><div class="fig" id="mapFig" hidden><svg id="mapSvg" role="group" aria-label="Map of futures studies"></svg></div>
         <div id="listView" class="lv" hidden></div>
         <p class="legend" id="legend"><span class="desk">Click a region to zoom in, then a point to read it.</span><span class="touch">Tap a region to zoom in, then a point to read it.</span><span class="shapes" id="shapes"></span></p>
       </div>
@@ -804,7 +835,7 @@ function drawMap(){
  svg.innerHTML=s;mark()}
 
 function mark(hov){
- const f=hov||null;svg.classList.toggle("focus",!!f);
+ const f=hov||null;if(typeof markGrid==="function")markGrid(f);svg.classList.toggle("focus",!!f);
  const rset=route>=0?new Set(ROUTES[route].p):null;svg.classList.toggle("route",!!rset&&!f);
  svg.querySelectorAll(".node").forEach(g=>{const id=g.dataset.id,n=byId[id];g.classList.toggle("sel",id===sel);g.classList.toggle("hi",!!f&&(id===f||nb[f].has(id)));g.classList.toggle("off",!tOn[n.t]);g.classList.toggle("rt",!!rset&&rset.has(id))});
  svg.querySelectorAll(".edge").forEach(e=>{const a=e.dataset.a,b=e.dataset.b;e.classList.toggle("hi",!!f&&(a===f||b===f));e.classList.toggle("sl",a===sel||b===sel);e.classList.toggle("off",!tOn[byId[a].t]||!tOn[byId[b].t])});
@@ -897,7 +928,7 @@ const typesEl=document.getElementById("types");
 typesEl.innerHTML=["I","M","D","P"].map(k=>`<button aria-pressed="true" data-t="${k}">${shapeIcon(k)}${TYP[k][0]}</button>`).join("");
 typesEl.addEventListener("click",e=>{const b=e.target.closest("button[data-t]");if(!b)return;const k=b.dataset.t;tOn[k]=tOn[k]?0:1;b.setAttribute("aria-pressed",!!tOn[k]);mark()});
 const match=q=>N.find(n=>n.l.toLowerCase().startsWith(q))||N.find(n=>n.l.toLowerCase().includes(q))||N.find(n=>n.s.toLowerCase().includes(q));
-find.addEventListener("input",()=>{const q=find.value.trim().toLowerCase();if(!q){mark();return}const m=match(q);if(m&&onMap(m))mark(m.id)});
+find.addEventListener("input",()=>{mark()});
 find.addEventListener("keydown",e=>{if(e.key==="Enter"){const q=find.value.trim().toLowerCase();const m=q&&match(q);if(m){if(onMap(m)){if(view!=="map")setView("map");select(m.id,true);zoomTo(m.g);mark(m.id)}else{select(m.id,true)}}}});
 /* plural navigation: map, people, timeline, A–Z */
 let view="map";const lv=document.getElementById("listView"),mapFig=document.getElementById("mapFig"),legend=document.getElementById("legend");
@@ -939,6 +970,30 @@ function setupSheet(){panel.classList.toggle("sheet",mqSheet.matches);panel.clas
 function openSheet(){if(sheetReady)panel.classList.add("open")}
 mqSheet.addEventListener("change",setupSheet);setupSheet();
 panel.addEventListener("click",e=>{if(e.target.closest(".sheetclose"))panel.classList.remove("open")});
+
+/* ---------- v7: the question grid (named lists instead of dots) ---------- */
+const QORDER=[0,1].flatMap(r=>[0,1,2].map(c=>Object.keys(COLS).find(k=>COLS[k]===c&&ROWS[k]===r)));
+const rank=n=>(n.m?100:0)+(LM.has(n.id)?50:0)+nb[n.id].size;
+function qrow(n,first){return `<li><button class="qi${first?" first":""}" data-id="${n.id}" style="--rc:${RC[n.g]||"var(--ink)"}" title="${esc(TYP[n.t][0])}">${shapeIcon(n.t)}<span>${esc(n.l)}</span></button></li>`}
+function drawGrid(){const G=document.getElementById("qgrid");if(!G)return;
+ const core=["cone","tenets","vsforecast"].map(id=>byId[id]);
+ let h=`<div class="qstart"><div class="qsh"><b>Start here</b><span>${esc(RQ.core)}</span></div><ul>${core.map((n,i)=>qrow(n,false)).join("")}</ul><button class="qroute" data-route-go="0">Take the guided route →</button></div>`;
+ h+=`<div class="qhead">${["Understand","Question","Shape"].map(t=>`<span>${t}</span>`).join("")}</div><div class="qcells">`;
+ QORDER.forEach(k=>{const ns=MN.filter(n=>n.g===k).sort((a,b)=>rank(b)-rank(a)||a.l.localeCompare(b.l));
+  h+=`<section class="qc" data-r="${k}" style="--rc:${RC[k]}"><span class="qcol">${["Understand","Question","Shape"][COLS[k]]}</span><h3><button data-reg="${k}">${esc(REG[k][0])}</button></h3><ul>${ns.map((n,i)=>qrow(n,i===0)).join("")}</ul></section>`});
+ G.innerHTML=h+`</div>`}
+function markGrid(f){const G=document.getElementById("qgrid");if(!G)return;const q=find.value.trim().toLowerCase();
+ const rset=route>=0?new Set(ROUTES[route].p):null,sn=byId[sel];
+ G.querySelectorAll("button.qi").forEach(b=>{const id=b.dataset.id,n=byId[id];
+  b.classList.toggle("sel",id===sel);b.classList.toggle("qrel",!!sn&&id!==sel&&nb[sel]&&nb[sel].has(id));
+  b.classList.toggle("hov",!!f&&id===f);b.classList.toggle("rt",!!rset&&rset.has(id));
+  b.parentElement.hidden=!tOn[n.t];b.classList.toggle("dim",!!q&&!(n.l+" "+(n.s||"")).toLowerCase().includes(q))});
+ G.querySelectorAll(".qc").forEach(c=>c.classList.toggle("on",String(sel)==="reg:"+c.dataset.r))}
+document.getElementById("qgrid").addEventListener("click",e=>{const b=e.target.closest("button.qi");if(b){select(b.dataset.id,true);return}
+ const r=e.target.closest("button[data-reg]");if(r){select("reg:"+r.dataset.reg);return}
+ const g=e.target.closest("button[data-route-go]");if(g){setRoute(+g.dataset.routeGo);return}});
+document.getElementById("qgrid").addEventListener("mouseover",e=>{const b=e.target.closest("button.qi");document.querySelectorAll("#qgrid .qi.rel2").forEach(x=>x.classList.remove("rel2"));if(b)document.querySelectorAll("#qgrid .qi").forEach(x=>{if(nb[b.dataset.id]&&nb[b.dataset.id].has(x.dataset.id))x.classList.add("rel2")})});
+document.getElementById("qgrid").addEventListener("mouseleave",()=>document.querySelectorAll("#qgrid .qi.rel2").forEach(x=>x.classList.remove("rel2")));
 
 const F=[
 {id:"cone",name:"Futures cone",tag:"Sort futures by how likely they are, and separately by how much you want them.",src:"Vol 2 Ch 5 (Theunissen), Vol 1 Ch 1 (Kristóf). Examples written for Futures Atlas.",
@@ -1432,7 +1487,7 @@ const FORMS={suggest:"",contact:""};
  const saved=store.get("theme",null);if(saved==="light"||saved==="dark")root.dataset.theme=saved;apply();
  btn.addEventListener("click",()=>{const t=cur()==="dark"?"light":"dark";root.dataset.theme=t;store.set("theme",t);apply()});
  mq.addEventListener("change",apply)}
-drawMap();renderPanel();resize();renderCrumbs();sheetReady=true;
+drawMap();drawGrid();markGrid();renderPanel();resize();renderCrumbs();sheetReady=true;
 document.getElementById("startLink").addEventListener("click",()=>{select("new");zoomTo(null)});
 /* counts + phone list of the six questions */
 {const nI=MN.filter(n=>n.t!=="M").length,nM=MN.filter(n=>n.t==="M").length,nP=N.filter(n=>n.t==="T").length;
