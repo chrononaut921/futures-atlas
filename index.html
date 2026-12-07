@@ -83,6 +83,27 @@ svg.route .edge{opacity:0}
 .views button[aria-selected=true]{background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.12)}
 #listView{height:clamp(420px,52vw,720px);overflow:auto;padding:18px 20px}
 #listView[hidden],#mapFig[hidden],#crumbs[hidden]{display:none!important}
+/* v9 panel folds + tool picker */
+.panel .go{display:inline-block;margin:4px 0 16px!important}
+.srcline{font-size:13.5px;color:var(--soft);margin:0 0 10px;line-height:1.45}.srcline span{font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin-right:4px}.srcline a{color:var(--accent);text-decoration:none;font-weight:600}
+.fold{border-top:1px solid var(--line)}.fold:last-child{border-bottom:1px solid var(--line)}
+.fold summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;padding:12px 2px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+.fold summary::-webkit-details-marker{display:none}
+.fold summary::after{content:"+";margin-left:auto;font-size:18px;font-weight:400;color:var(--soft);letter-spacing:0}.fold[open] summary::after{content:"−"}
+.fold summary small{font-size:12px;color:var(--soft);font-weight:500;letter-spacing:0;background:var(--pale);border-radius:10px;padding:0 7px}
+.fold summary:hover{color:var(--ink)}
+.fold .conn,.fold .res{border-top:0!important;margin-bottom:10px}
+.labpick{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));gap:0!important;border:1px solid var(--line);border-radius:6px;background:var(--card);margin:6px 0 22px!important}
+.labpick .lg{padding:12px 14px 14px;min-width:0}.labpick .lg+.lg{border-left:1px solid var(--line)}
+.labpick .lg h4{border:0!important;padding:0!important;margin:0 0 8px!important;font-size:11px!important;line-height:1.3}
+.labpick .lgc{display:flex!important;flex-direction:column;gap:2px!important;flex-wrap:nowrap!important;overflow:visible!important}
+.labpick button{all:unset;box-sizing:border-box;display:flex!important;align-items:baseline;gap:8px;width:100%;padding:5px 8px!important;margin:0 -8px;border-radius:4px!important;font-size:14.5px!important;font-weight:500!important;cursor:pointer;color:var(--ink)}
+.labpick button{border:0!important;background:none!important;box-shadow:none!important;min-height:0!important}
+.labpick button:hover{background:color-mix(in srgb,var(--rc) 10%,transparent)!important}
+.labpick button[aria-pressed=true]{background:color-mix(in srgb,var(--rc) 18%,transparent)!important;color:var(--ink)!important;font-weight:600!important}
+.labpick .rdot{flex:none;transform:translateY(-1px)}
+@media(max-width:1000px){.labpick{grid-template-columns:repeat(3,minmax(0,1fr))}.labpick .lg:nth-child(4){border-left:0}.labpick .lg:nth-child(n+4){border-top:1px solid var(--line)}}
+@media(max-width:600px){.labpick{grid-template-columns:1fr 1fr}.labpick .lg{border-left:0!important;border-top:1px solid var(--line)}.labpick .lg:nth-child(-n+2){border-top:0}.labpick .lg:nth-child(even){border-left:1px solid var(--line)!important}}
 /* v8 audit fixes */
 .kicker{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);margin:0 0 10px}
 .hline{font-size:clamp(34px,4.4vw,56px)!important}
@@ -921,14 +942,11 @@ function renderPanel(){
   <h2>${esc(n.l)}</h2>${n.yt?`<p class="when">${esc(n.yt)}</p>`:""}<p class="sum">${esc(n.s)}</p>
   ${n.w?`<p class="why"><b>Why it matters</b>${esc(n.w)}</p>`:""}
   ${parent?`<p class="read">An example of <button class="inl" data-go="${parent.id}">${esc(parent.l)}</button>.</p>`:""}
-  ${ex.length?`<h3>Examples</h3><div class="conn">${ex.map(btn).join("")}</div>`:""}
-  ${ideas.length?`<h3>${om?"Ideas and methods":"Connected ideas"}</h3><div class="conn">${ideas.map(btn).join("")}</div>`:""}
-  ${people.length?`<h3>People</h3><div class="conn">${people.map(btn).join("")}</div>`:""}
-  ${orgs.length?`<h3>Organisations</h3><div class="conn">${orgs.map(btn).join("")}</div>`:""}
-  ${other.length?`<h3>See also</h3><div class="conn">${other.map(btn).join("")}</div>`:""}
-  <h3>Source</h3><p class="read">${esc(n.r)}${n.u?`<br><a href="${esc(n.u)}" target="_blank" rel="noopener">Open the source</a>`:""}</p>
-  ${(()=>{const rs=libFor(n.id);return rs.length?`<h3>Read, learn, join</h3><div class="res">${rs.map(r=>`<button data-lib="${r.id}"><b>${esc(r.l)}</b><span>${esc(r.f||"")}</span></button>`).join("")}</div>`:""})()}
-  ${labI>=0?`<button class="go" data-lab="${labI}">Use this tool</button>`:""}`}
+  ${labI>=0?`<button class="go" data-lab="${labI}">Use this tool →</button>`:""}
+  <p class="srcline"><span>Source</span> ${esc(n.r)}${n.u?` · <a href="${esc(n.u)}" target="_blank" rel="noopener">Open ↗</a>`:""}</p>
+  ${fold("Examples",ex)}${fold(om?"Ideas and methods":"Connected ideas",ideas)}${fold("People",people)}${fold("Organisations",orgs)}${fold("See also",other)}
+  ${(()=>{const rs=libFor(n.id);return rs.length?`<details class="fold"><summary>Read, learn, join <small>${rs.length}</small></summary><div class="res">${rs.map(r=>`<button data-lib="${r.id}"><b>${esc(r.l)}</b><span>${esc(r.f||"")}</span></button>`).join("")}</div></details>`:""})()}`}
+function fold(t,arr){return arr.length?`<details class="fold"><summary>${t} <small>${arr.length}</small></summary><div class="conn">${arr.map(btn).join("")}</div></details>`:""}
 function hashFor(id){return id==="new"?"#ideas":String(id).startsWith("reg:")?"#q/"+id.slice(4):"#idea/"+id}
 function select(id,keepZoom){sel=id;if(/^#(idea|q\/|ideas$)/.test(location.hash)||location.hash==="")history.replaceState(null,"",hashFor(id));store.set("sel",id);renderPanel();mark();renderCrumbs();openSheet();if(view!=="map")renderList();
  if(String(id).startsWith("reg:")){const k=id.slice(4);if(k!=="all"&&view==="map")zoomTo(k);return}
