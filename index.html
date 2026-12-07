@@ -83,6 +83,40 @@ svg.route .edge{opacity:0}
 .views button[aria-selected=true]{background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.12)}
 #listView{height:clamp(420px,52vw,720px);overflow:auto;padding:18px 20px}
 #listView[hidden],#mapFig[hidden],#crumbs[hidden]{display:none!important}
+/* v6 step 2: light panel, quiet controls */
+.panel{padding:26px 28px!important}
+.panel .pills{gap:4px 14px;margin-bottom:4px}.pill.rp{border:0!important;background:none!important;padding:0!important;color:var(--soft)!important;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line)}
+.panel h2{font-weight:500!important;font-size:clamp(26px,2.6vw,32px)!important}
+.why{background:none!important;border-radius:0!important;border-left:2px solid var(--line);padding:2px 0 2px 14px!important}
+.panel h3{font-size:12px!important;letter-spacing:.08em;text-transform:uppercase;margin:22px 0 4px!important}
+.conn{display:block!important;border-top:1px solid var(--line)}
+.conn button{display:flex!important;width:100%;border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;background:none!important;padding:9px 2px!important;min-height:0!important;font-size:15px!important}
+.conn button:hover{color:var(--accent)}
+.doors{gap:0!important;border-top:1px solid var(--line);margin:16px 0 4px!important}
+.doors button,.doors .doorlink{border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;background:none!important;padding:11px 2px!important}
+.doors .primary b,.doors .primary{color:var(--accent)!important}.doors .primary span{color:var(--soft)!important}
+.doors button:hover b,.doors .doorlink:hover b{text-decoration:underline}
+.routes2 button{border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;background:none!important;padding:9px 2px!important}
+.rbox{background:none!important;border:0!important;border-top:2px solid var(--accent)!important;border-radius:0!important;padding:12px 0 0!important}
+.rbox .nav button{border-radius:6px!important}.rbox .nav button[data-rnav='1']{background:var(--ink)!important;border-color:var(--ink)!important;color:var(--bg)!important}
+.rbox li button.cur{color:var(--accent)!important}
+.mapbar{padding:12px 12px 0!important;min-height:0!important}
+.controls{flex-wrap:wrap}.controls input{flex:1 1 220px!important;max-width:none!important}
+.startlink{margin-left:auto;white-space:nowrap}
+.mapfoot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 18px;font-size:14px;color:var(--soft);margin:12px 0 0}
+.mapfoot a{color:var(--soft)}.mapfoot #counts a{color:var(--ink);font-weight:600;text-decoration:none}.mapfoot #counts a:hover{text-decoration:underline}
+.top{margin-bottom:22px!important}
+.res{border-top:1px solid var(--line)}.res button{display:block!important;width:100%;text-align:left;border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;background:none!important;padding:9px 2px!important;margin:0!important}.res button b{font-weight:600}.res button span{display:block;font-size:13px;color:var(--soft)}.res button:hover b{color:var(--accent)}
+.panel .go{border-radius:6px!important;background:var(--ink)!important;border-color:var(--ink)!important;color:var(--bg)!important;margin-top:18px}
+/* library, index, about: quieter */
+.lrows{border:0!important;border-top:1px solid var(--line)!important;border-radius:0!important;background:none!important}
+.lr{border-radius:0!important;background:none!important}
+.lr .go{border:0!important;padding:0!important;color:var(--accent)!important;font-weight:600}
+.lgh{font-weight:500!important}
+.ccard{background:none!important;border:0!important;border-top:1px solid var(--line)!important;border-radius:0!important;padding:18px 0 0!important}
+.cbtn{border-radius:6px!important}.cbtn{background:var(--ink)}
+.howgrid>div{border-top:1px solid var(--line);padding-top:14px}
+
 /* v6 grid map */
 .reg .cellr{fill:transparent;cursor:zoom-in}.reg:hover .cellr{fill:var(--rc);fill-opacity:.035}svg.zoomed .reg .cellr{cursor:default}
 .rul{stroke:var(--line);stroke-width:1;vector-effect:non-scaling-stroke}
@@ -298,19 +332,18 @@ body:not(.sub-tools) #lab{display:none!important}
 <header class="band hero page on" id="top" data-page="ideas">
   <div class="wrap">
     <div class="top"><h1 class="hline">How do we think about the future?</h1>
-      <p class="intro">Explore the ideas of futures studies and how they connect, or try one of its tools step by step.</p>
-      <p class="meta2"><span id="counts"></span><span class="ver">v1 · <a href="#about">Corrections welcome</a></span></p></div>
+      <p class="intro">The ideas and methods of futures studies, how they connect, and tools to try.</p>
+</div>
     <div class="controls">
       <div class="views" role="tablist" id="subsw"><button role="tab" aria-selected="true" data-s="ideas">Ideas</button><button role="tab" aria-selected="false" data-s="tools">Tools</button></div><div class="views" id="views" hidden><button data-v="map" aria-selected="true">Map</button></div>
       <input id="find" class="ionly" type="search" placeholder="Search ideas, methods, people" aria-label="Search the atlas">
-      <div class="menus ionly">
+      <button class="startlink ionly" id="startLink">New here? Start with the basics →</button><div class="menus ionly">
         <div class="menu" hidden><button class="mbtn primary" id="routeBtn" aria-expanded="false" aria-controls="routeMenu">Guided routes</button>
           <div class="pop" id="routeMenu" hidden><p class="pophead">Follow a path through the field</p><div id="routes"></div></div></div>
         <div class="menu"><button class="mbtn" id="filterBtn" aria-expanded="false" aria-controls="filterMenu">Filter</button>
           <div class="pop right" id="filterMenu" hidden><p class="pophead">Show these kinds of point</p><div class="chiprow" id="types"></div></div></div>
       </div>
     </div>
-    <div class="startrow ionly"><button class="startlink" id="startLink">New here? Start with the basics →</button></div>
     <div class="atlas">
       <div class="map">
         <div class="mapbar" id="crumbs" aria-label="You are here"></div>
@@ -320,6 +353,7 @@ body:not(.sub-tools) #lab{display:none!important}
       </div>
       <aside class="panel" id="panel" aria-live="polite"></aside>
     </div>
+    <p class="mapfoot ionly"><span id="counts"></span><span class="ver">v1 · <a href="#about">Corrections welcome</a></span></p>
   </div>
 </header>
 
@@ -785,7 +819,7 @@ function zoomTo(k){zoomReg=k;renderCrumbs();if(!k){anim(HOME.slice());svg.classL
  const b=RG[k].box;let w=b[2]-b[0],h=b[3]-b[1];const ar=svg.clientWidth/svg.clientHeight||VW/VH;if(w/h<ar)w=h*ar;else h=w/ar;const cx=(b[0]+b[2])/2,cy=(b[1]+b[3])/2;
  anim([cx-w/2,cy-h/2,w,h]);svg.classList.add("zoomed");}
 const titleOf=id=>id==="new"?"New here?":String(id).startsWith("reg:")?REG[id.slice(4)][0]:byId[id].l;
-function renderCrumbs(){let h=zoomReg?`<button data-cr="home">Whole map</button><span class="sep">/</span><button data-cr="${zoomReg}">${esc(REG[zoomReg][0])}</button>`:`<button data-cr="home" disabled style="opacity:.75">Whole map</button>`;
+function renderCrumbs(){crumbs.hidden=!zoomReg;let h=zoomReg?`<button data-cr="home">Whole map</button><span class="sep">/</span><button data-cr="${zoomReg}">${esc(REG[zoomReg][0])}</button>`:`<button data-cr="home" disabled style="opacity:.75">Whole map</button>`;
  const n=byId[sel];if(n&&onMap(n)&&(!zoomReg||n.g===zoomReg))h+=`<span class="sep">/</span><span class="here">${esc(n.l)}</span>`;crumbs.innerHTML=h}
 crumbs.addEventListener("click",e=>{const b=e.target.closest("button[data-cr]");if(!b)return;const c=b.dataset.cr;if(c==="home")zoomTo(null);else zoomTo(c)});
 function fonts(){const sc=svg.clientWidth/vb[2]||1,w=svg.clientWidth;svg.style.setProperty("--fs",((w<640?12:13.5)/sc)+"px");svg.style.setProperty("--fr",((w<640?15:w<1100?16.5:21)/sc)+"px");svg.style.setProperty("--ft",((w<640?10:11.5)/sc)+"px");svg.style.setProperty("--fb",((w<640?16:w<1100?19:21)/sc)+"px");svg.style.setProperty("--fn",((w<640?11:13)/sc)+"px")}
