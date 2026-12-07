@@ -49,7 +49,7 @@ a{color:inherit}
 .atlas{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(0,1fr);gap:18px;align-items:start}
 @media(max-width:980px){.atlas{grid-template-columns:minmax(0,1fr)}}
 .map{background:var(--card);border-radius:20px;border:1px solid var(--line);position:relative}
-#mapFig{min-height:0;aspect-ratio:1720/1220}@media(max-width:700px){#mapFig{aspect-ratio:1220/2030;min-height:0}}@media(max-width:700px){#mapFig{min-height:380px}}
+#mapFig{min-height:0;aspect-ratio:1800/1250}@media(max-width:700px){#mapFig{aspect-ratio:1260/1960;min-height:0}}@media(max-width:700px){#mapFig{min-height:380px}}
 .mapbar{position:absolute;left:12px;top:12px;display:flex;gap:6px;z-index:2}
 .mapbar button{min-height:40px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:14px;font-weight:600}
 .mapbar button[hidden]{display:none}
@@ -83,6 +83,28 @@ svg.route .edge{opacity:0}
 .views button[aria-selected=true]{background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.12)}
 #listView{height:clamp(420px,52vw,720px);overflow:auto;padding:18px 20px}
 #listView[hidden],#mapFig[hidden],#crumbs[hidden]{display:none!important}
+/* v6 grid map */
+.reg .cellr{fill:transparent;cursor:zoom-in}.reg:hover .cellr{fill:var(--rc);fill-opacity:.035}svg.zoomed .reg .cellr{cursor:default}
+.rul{stroke:var(--line);stroke-width:1;vector-effect:non-scaling-stroke}
+.gridbg{fill:var(--pale);opacity:.55}
+.reg .rdot{fill:var(--rc)!important;fill-opacity:1!important;stroke:none!important}
+.reg .rname{font:500 var(--fr,22px) var(--serif)!important;fill:var(--ink)!important;stroke:none!important;cursor:zoom-in}
+.reg .rcount{font:500 var(--fn,13px) Inter,sans-serif;fill:var(--soft)}
+.colh{font:600 var(--ft,11.5px) Inter,sans-serif!important;letter-spacing:.16em;fill:var(--soft)}
+.newcard rect{fill:transparent!important;stroke:none!important}
+.newcard .nt{font:500 var(--fb,21px) var(--serif)!important;fill:var(--ink)}.newcard .ns{font:500 var(--fn,13px) Inter,sans-serif!important;fill:var(--accent)}
+.newcard:hover .nt{text-decoration:underline}
+.node text{font-size:var(--fs,13.5px)!important}
+.small .node.lm:not(.hi):not(.sel):not(.rt) text{display:block!important}
+.reg .short{display:none!important}.reg .full{display:inline!important}
+@media(min-width:701px){
+ .atlas{display:block!important;position:relative}
+ .panel.drawer{position:absolute!important;top:0;right:0;bottom:0;width:min(440px,44%);max-height:none!important;border-radius:0 6px 6px 0!important;border-left:1px solid var(--line);overflow:auto;transform:translateX(12px);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:5;box-shadow:-18px 0 40px -28px rgba(0,0,0,.35)!important}
+ .panel.drawer.open{transform:none;opacity:1;pointer-events:auto}
+ .panel.drawer .sheetclose{display:inline-flex!important;position:sticky;top:0;float:right;border-radius:6px!important;min-height:34px;padding:4px 12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:600;font-size:14px;margin:-6px -6px 6px 10px;z-index:2}}
+.startrow{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 10px;flex-wrap:wrap}
+.startlink{background:none;border:0;padding:0;color:var(--accent);font:600 15px Inter,sans-serif;cursor:pointer}.startlink:hover{text-decoration:underline}
+
 .hline{font-family:var(--serif);font-weight:500;font-size:clamp(32px,4.2vw,50px);letter-spacing:-.015em;line-height:1.08;margin:0}
 .meta2{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 18px;font-size:14px;color:var(--soft);margin:12px 0 0;max-width:none!important;border-top:1px solid var(--line);padding-top:10px}
 .meta2 a{color:var(--soft)}#counts a{color:var(--ink);text-decoration:none;font-weight:600}#counts a:hover{text-decoration:underline}#counts .dotsep{margin:0 8px;color:var(--line)}
@@ -288,6 +310,7 @@ body:not(.sub-tools) #lab{display:none!important}
           <div class="pop right" id="filterMenu" hidden><p class="pophead">Show these kinds of point</p><div class="chiprow" id="types"></div></div></div>
       </div>
     </div>
+    <div class="startrow ionly"><button class="startlink" id="startLink">New here? Start with the basics →</button></div>
     <div class="atlas">
       <div class="map">
         <div class="mapbar" id="crumbs" aria-label="You are here"></div>
@@ -689,25 +712,26 @@ const examplesOf=id=>N.filter(n=>n.in===id);
 
 /* layout: a compass of six regions around a central "New here?" card.
    Wide screens: three columns (understand, question, shape) by two rows. Phones: the same order runs top to bottom. */
-const ERX=255,ERY=205,CPW={cone:[590,604],conedebate:[505,664],replacecone:[650,676],tenets:[1210,604],vsforecast:[1300,668],thickpresent:[1150,676]},
- CPP={cone:[250,150],conedebate:[150,215],replacecone:[330,225],tenets:[1010,150],vsforecast:[1110,215],thickpresent:[930,225]};
+const ERX=255,ERY=205,CPW={cone:[720,120],conedebate:[650,178],replacecone:[800,180],tenets:[1130,120],vsforecast:[1470,120],thickpresent:[1290,178]},
+ CPP={cone:[250,170],conedebate:[150,240],replacecone:[340,245],tenets:[1010,170],vsforecast:[1110,240],thickpresent:[920,245]};
 let VW,VH,CARD,HOME,PORT=false,HEADS;const RG={};
 let seed=11;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
-function clampE(n){const g=RG[n.g];if(!g||n.g==="core")return;const ax=g.rx-50,ay=g.ry-78,cy=g.cy+34,dx=(n.x-g.cx)/ax,dy=(n.y-cy)/ay,d=Math.hypot(dx,dy);if(d>1){n.x=g.cx+dx/d*ax;n.y=cy+dy/d*ay}}
+function clampE(n){const g=RG[n.g];if(!g||n.g==="core")return;const a=g.pa;n.x=Math.min(a[2],Math.max(a[0],n.x));n.y=Math.min(a[3],Math.max(a[1],n.y))}
 const LM=new Set(["cone","tenets","vsforecast"]);Object.keys(COLS).forEach(k=>{MN.filter(n=>n.g===k).sort((a,b)=>(b.m?1:0)-(a.m?1:0)||nb[b.id].size-nb[a.id].size).slice(0,3).forEach(n=>LM.add(n.id))});
+function cell(k,x0,y0,x1,y1){const pa=[x0+70,y0+125,x1-70,y1-45];RG[k]={x0,y0,x1,y1,pa,cx:(pa[0]+pa[2])/2,cy:(pa[1]+pa[3])/2-17,rx:(x1-x0)/2,ry:(y1-y0)/2,box:[x0,y0-10,x1,y1+10]}}
 function layout(P){PORT=P;seed=11;
- if(!P){VW=1800;VH=1210;const CX=[330,900,1470],RY=[330,930];Object.keys(COLS).forEach(k=>RG[k]={cx:CX[COLS[k]],cy:RY[ROWS[k]],rx:ERX,ry:ERY});
-  CARD={x:900,y:630,w:340,h:110};HOME=[40,-20,VW-80,VH+20];HEADS=["Understand","Question","Shape"].map((t,i)=>({t,x:CX[i],y:44,a:"middle"}));RG.core={cx:900,cy:640,box:[440,550,1360,730]}}
- else{VW=1260;VH=1880;const CY=[540,1080,1620],RX=[330,930];Object.keys(COLS).forEach(k=>RG[k]={cx:RX[ROWS[k]],cy:CY[COLS[k]],rx:285,ry:215});
-  CARD={x:630,y:150,w:380,h:120};HOME=[20,20,VW-40,VH-20];HEADS=["Understand","Question","Shape"].map((t,i)=>({t,x:60,y:CY[i]-ERY-38,a:"start"}));RG.core={cx:630,cy:170,box:[80,70,1180,280]}}
+ if(!P){VW=1800;VH=1250;const W=600,Y0=280,H=480;Object.keys(COLS).forEach(k=>cell(k,COLS[k]*W,Y0+ROWS[k]*H,COLS[k]*W+W,Y0+ROWS[k]*H+H));
+  CARD={x:40,y:110,w:330,h:120};HOME=[0,0,VW,VH];HEADS=["Understand","Question","Shape"].map((t,i)=>({t,x:i*W+30,y:Y0-14,a:"start"}));RG.core={cx:900,cy:150,box:[0,40,1800,232]}}
+ else{VW=1260;VH=1960;const W=630,Y0=330,H=540;Object.keys(COLS).forEach(k=>cell(k,ROWS[k]*W,Y0+COLS[k]*H+50,ROWS[k]*W+W,Y0+COLS[k]*H+H));
+  CARD={x:40,y:60,w:330,h:120};HOME=[0,0,VW,VH];HEADS=["Understand","Question","Shape"].map((t,i)=>({t,x:30,y:Y0+i*H+34,a:"start"}));RG.core={cx:630,cy:190,box:[0,40,1260,310]}}
  const CP=P?CPP:CPW;
  MN.forEach(n=>{n.rad=(n.t==="D"||n.t==="P"?9.5:8)+Math.min(nb[n.id].size,6)*.8+(n.m?2:0);n.vx=0;n.vy=0;n.la=0;
-  if(n.g==="core"){const q=CP[n.id]||[RG.core.cx,RG.core.cy+60];n.x=q[0];n.y=q[1];return}const g=RG[n.g];n.x=g.cx+(rnd()-.5)*240;n.y=g.cy+18+(rnd()-.5)*180});
+  if(n.g==="core"){const q=CP[n.id]||[RG.core.cx,RG.core.cy+60];n.x=q[0];n.y=q[1];return}const g=RG[n.g];n.x=g.cx+(rnd()-.5)*(g.pa[2]-g.pa[0])*.8;n.y=g.cy+17+(rnd()-.5)*(g.pa[3]-g.pa[1])*.8});
  const SIM=MN.filter(n=>n.g!=="core");
  for(let it=0;it<600;it++){const al=1-it/600;
   for(let i=0;i<SIM.length;i++)for(let j=i+1;j<SIM.length;j++){const a=SIM[i],b=SIM[j];if(a.g!==b.g)continue;let dx=a.x-b.x,dy=(a.y-b.y)*1.3;const d2=Math.max(dx*dx+dy*dy,100),f=7000/d2,d=Math.sqrt(d2);dx/=d;dy/=d;a.vx+=dx*f;a.vy+=dy*f;b.vx-=dx*f;b.vy-=dy*f}
   ME.forEach(([p,q])=>{const a=byId[p],b=byId[q];if(a.g!==b.g||a.g==="core")return;const dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1,f=(d-90)*.015;a.vx+=dx/d*f;a.vy+=dy/d*f;b.vx-=dx/d*f;b.vy-=dy/d*f});
-  SIM.forEach(n=>{const g=RG[n.g];n.vx+=(g.cx-n.x)*.03;n.vy+=(g.cy+34-n.y)*.03;n.x+=n.vx*al*.5;n.y+=n.vy*al*.5;n.vx*=.55;n.vy*=.55;clampE(n)})}
+  SIM.forEach(n=>{const g=RG[n.g];n.vx+=(g.cx-n.x)*.012;n.vy+=(g.cy+17-n.y)*.012;n.x+=n.vx*al*.5;n.y+=n.vy*al*.5;n.vx*=.55;n.vy*=.55;clampE(n)})}
  const bw=n=>n.l.length*7.4+12,bh=18,L=MN.filter(n=>LM.has(n.id)&&n.g!=="core");
  for(let it=0;it<200;it++){let mv=0;for(let i=0;i<L.length;i++)for(let j=i+1;j<L.length;j++){const a=L[i],b=L[j];if(a.g!==b.g)continue;
   const ox=Math.min(a.x+bw(a)/2,b.x+bw(b)/2)-Math.max(a.x-bw(a)/2,b.x-bw(b)/2),oy=Math.min(a.y+a.rad+4+bh,b.y+b.rad+4+bh)-Math.max(a.y-a.rad,b.y-b.rad);
@@ -715,7 +739,7 @@ function layout(P){PORT=P;seed=11;
  for(let it=0;it<120;it++){let mv=0;L.forEach(a=>{const x0=a.x-bw(a)/2,x1=a.x+bw(a)/2,y0=a.y+a.rad+2,y1=a.y+a.rad+24;
   MN.forEach(b=>{if(b===a||b.g!==a.g)return;if(b.x+b.rad>x0&&b.x-b.rad<x1&&b.y+b.rad>y0&&b.y-b.rad<y1){mv=1;b.y+=(b.y>(y0+y1)/2?1:-1)*6;b.x+=(b.x>a.x?1:-1)*3;clampE(b)}})});if(!mv)break}
  L.forEach(a=>{const cnt=(y0,y1)=>MN.filter(b=>b!==a&&b.x+b.rad>a.x-bw(a)/2&&b.x-b.rad<a.x+bw(a)/2&&b.y+b.rad>y0&&b.y-b.rad<y1).length;a.la=cnt(a.y-a.rad-24,a.y-a.rad-2)<cnt(a.y+a.rad+2,a.y+a.rad+24)?1:0});
- Object.entries(RG).forEach(([k,g])=>{if(k!=="core")g.box=[g.cx-g.rx-10,g.cy-g.ry-10,g.cx+g.rx+10,g.cy+g.ry+10]})}
+ }
 const mqPort=matchMedia("(max-width:700px)");layout(mqPort.matches);
 let sel=store.get("sel","new");if(sel!=="new"&&!byId[sel]&&!String(sel).startsWith("reg:"))sel="new";
 let tOn={I:1,M:1,P:1,D:1},zoomReg=null,route=-1,rstep=0;
@@ -730,9 +754,12 @@ function shape(n,x,y,r,c){
  return `<circle class="dot" cx="${x}" cy="${y}" r="${r}" style="fill:${c}"/>`}
 function drawMap(){
  const curve=(a,b)=>{const mx=(a.x+b.x)/2,my=(a.y+b.y)/2,dx=b.x-a.x,dy=b.y-a.y;return `M${a.x},${a.y}Q${mx-dy*.1},${my+dx*.1} ${b.x},${b.y}`};
- let s=HEADS.map(h=>`<text class="colh" x="${h.x}" y="${h.y}" text-anchor="${h.a}">${h.t.toUpperCase()}</text>`).join("")+(PORT?"":`<path class="colarrow" d="M${HEADS[0].x-200} 62H${HEADS[2].x+200}M${HEADS[2].x+188} 56l12 6-12 6"/>`);
- s+=Object.entries(RG).filter(([k])=>k!=="core").map(([k,g])=>`<g class="reg" data-r="${k}" style="--rc:${RC[k]}"><ellipse cx="${g.cx}" cy="${g.cy}" rx="${g.rx}" ry="${g.ry}"/><text x="${g.cx}" y="${g.cy-g.ry+50}" text-anchor="middle"><tspan class="rname"><tspan class="full">${esc(REG[k][0])}</tspan><tspan class="short">${SHORTR[k]}</tspan></tspan></text></g>`).join("");
- s+=`<g class="newcard" data-new="1" tabindex="0" role="button" aria-label="The basics: new here? Start here"><rect x="${CARD.x-CARD.w/2}" y="${CARD.y-CARD.h/2}" width="${CARD.w}" height="${CARD.h}" rx="${CARD.h/2}"/><text class="nt" x="${CARD.x}" y="${CARD.y+2}" text-anchor="middle">The basics</text><text class="ns" x="${CARD.x}" y="${CARD.y+30}" text-anchor="middle">New here? Start here</text></g>`;
+ const G=Object.entries(RG).filter(([k])=>k!=="core");
+ let s=`<rect class="gridbg" x="0" y="${RG.core.box[1]}" width="${VW}" height="${RG.core.box[3]-RG.core.box[1]}"/>`;
+ s+=G.map(([k,g])=>`<g class="reg" data-r="${k}" style="--rc:${RC[k]}"><rect class="cellr" x="${g.x0}" y="${g.y0}" width="${g.x1-g.x0}" height="${g.y1-g.y0}"/><line class="rul" x1="${g.x0}" y1="${g.y0}" x2="${g.x1}" y2="${g.y0}"/>${g.x0>0?`<line class="rul" x1="${g.x0}" y1="${g.y0}" x2="${g.x0}" y2="${g.y1}"/>`:""}<circle class="rdot" cx="${g.x0+38}" cy="${g.y0+52}" r="7"/><text class="rname" x="${g.x0+56}" y="${g.y0+52}" dominant-baseline="central">${esc(REG[k][0])}</text><text class="rcount" x="${g.x0+56}" y="${g.y0+88}" dominant-baseline="central">${MN.filter(n=>n.g===k).length} ideas and methods</text></g>`).join("");
+ s+=`<line class="rul" x1="0" y1="${VH-10}" x2="${VW}" y2="${VH-10}"/>`;
+ s+=HEADS.map(h=>`<text class="colh" x="${h.x}" y="${h.y}" text-anchor="${h.a}">${h.t.toUpperCase()}</text>`).join("");
+ s+=`<g class="newcard" data-new="1" tabindex="0" role="button" aria-label="The basics: new here? Start here"><rect x="${CARD.x-10}" y="${CARD.y-60}" width="${CARD.w}" height="${CARD.h}"/><text class="nt" x="${CARD.x}" y="${CARD.y-14}">The basics</text><text class="ns" x="${CARD.x}" y="${CARD.y+22}">Three ideas almost everyone shares →</text></g>`;
  s+=ME.map(([p,q])=>`<path class="edge${byId[p].g!==byId[q].g?" x":""}" data-a="${p}" data-b="${q}" d="${curve(byId[p],byId[q])}"/>`).join("");
  s+=`<g id="rlayer"></g>`;
  s+=MN.map(n=>{const c=RC[n.g],r=n.rad;
@@ -761,7 +788,7 @@ const titleOf=id=>id==="new"?"New here?":String(id).startsWith("reg:")?REG[id.sl
 function renderCrumbs(){let h=zoomReg?`<button data-cr="home">Whole map</button><span class="sep">/</span><button data-cr="${zoomReg}">${esc(REG[zoomReg][0])}</button>`:`<button data-cr="home" disabled style="opacity:.75">Whole map</button>`;
  const n=byId[sel];if(n&&onMap(n)&&(!zoomReg||n.g===zoomReg))h+=`<span class="sep">/</span><span class="here">${esc(n.l)}</span>`;crumbs.innerHTML=h}
 crumbs.addEventListener("click",e=>{const b=e.target.closest("button[data-cr]");if(!b)return;const c=b.dataset.cr;if(c==="home")zoomTo(null);else zoomTo(c)});
-function fonts(){const sc=svg.clientWidth/vb[2]||1;svg.style.setProperty("--fs",(13/sc)+"px");svg.style.setProperty("--fr",((svg.clientWidth<640?13:18)/sc)+"px");svg.style.setProperty("--ft",((svg.clientWidth<640?10:12)/sc)+"px")}
+function fonts(){const sc=svg.clientWidth/vb[2]||1,w=svg.clientWidth;svg.style.setProperty("--fs",((w<640?12:13.5)/sc)+"px");svg.style.setProperty("--fr",((w<640?15:w<1100?16.5:21)/sc)+"px");svg.style.setProperty("--ft",((w<640?10:11.5)/sc)+"px");svg.style.setProperty("--fb",((w<640?16:w<1100?19:21)/sc)+"px");svg.style.setProperty("--fn",((w<640?11:13)/sc)+"px")}
 function resize(){svg.classList.toggle("small",svg.clientWidth<640);fonts()}
 new ResizeObserver(resize).observe(svg);
 
@@ -874,8 +901,8 @@ document.addEventListener("click",e=>{if(!e.target.closest(".menu"))closeMenus()
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeMenus()});
 /* phone: panel as a bottom sheet */
 const mqSheet=matchMedia("(max-width:700px)");let sheetReady=false;
-function setupSheet(){panel.classList.toggle("sheet",mqSheet.matches);if(!mqSheet.matches)panel.classList.remove("open")}
-function openSheet(){if(mqSheet.matches&&sheetReady)panel.classList.add("open")}
+function setupSheet(){panel.classList.toggle("sheet",mqSheet.matches);panel.classList.toggle("drawer",!mqSheet.matches)}
+function openSheet(){if(sheetReady)panel.classList.add("open")}
 mqSheet.addEventListener("change",setupSheet);setupSheet();
 panel.addEventListener("click",e=>{if(e.target.closest(".sheetclose"))panel.classList.remove("open")});
 
@@ -1372,6 +1399,7 @@ const FORMS={suggest:"",contact:""};
  btn.addEventListener("click",()=>{const t=cur()==="dark"?"light":"dark";root.dataset.theme=t;store.set("theme",t);apply()});
  mq.addEventListener("change",apply)}
 drawMap();renderPanel();resize();renderCrumbs();sheetReady=true;
+document.getElementById("startLink").addEventListener("click",()=>{select("new");zoomTo(null)});
 /* counts + phone list of the six questions */
 {const nI=MN.filter(n=>n.t!=="M").length,nM=MN.filter(n=>n.t==="M").length,nP=N.filter(n=>n.t==="T").length;
  document.getElementById("counts").innerHTML=[[`${nI} ideas`,"#index"],[`${nM} methods`,"#index"],[`${F.length} tools`,"#tools"],[`${LIB.length} resources`,"#library"],[`${nP} people`,"#index"]].map(([t,u])=>`<a href="${u}">${t}</a>`).join('<span class="dotsep">·</span>');
