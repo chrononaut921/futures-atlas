@@ -55,6 +55,8 @@ a{color:inherit}
 @media(max-width:900px){.wmd{display:none}}
 
 .apr{margin:0 0 14px}.apr .regrow{margin-bottom:6px}.aprx{display:flex;flex-wrap:wrap;gap:6px;padding-left:16px}.aprx .chip,.aprx button{font-size:13px}
+
+.qglance{display:block;margin-top:8px;background:none;border:0;padding:0;color:var(--accent);font:500 13.5px Inter,sans-serif;cursor:pointer;text-align:left}.qglance:hover{text-decoration:underline}
 </style>
 </head>
 <body>
@@ -1088,7 +1090,7 @@ const rank=n=>(n.m?100:0)+(LM.has(n.id)?50:0)+nb[n.id].size;
 function qrow(n,first){return `<li><button class="qi${first?" first":""}" data-id="${n.id}" style="--rc:${RC[n.g]||"var(--ink)"}" title="${esc(TYP[n.t][0])}">${shapeIcon(n.t)}<span>${esc(n.l)}</span></button></li>`}
 function drawGrid(){const G=document.getElementById("qgrid");if(!G)return;
  const core=["cone","tenets","vsforecast"].map(id=>byId[id]);let num=0;
- let h=`<div class="qstart"><div class="qsh"><b>Start here</b><span>${esc(RQ.core)}</span></div><ul>${core.map(n=>qrow(n,false)).join("")}</ul><button class="qroute" data-route-go="0">Take the guided route →</button></div><div class="qcols">`;
+ let h=`<div class="qstart"><div class="qsh"><b>Start here</b><span>${esc(RQ.core)}</span><button class="qglance" type="button">The field at a glance →</button></div><ul>${core.map(n=>qrow(n,false)).join("")}</ul><button class="qroute" data-route-go="0">Take the guided route →</button></div><div class="qcols">`;
  const NUM={};[0,1].forEach(r=>[0,1,2].forEach(c=>{const k=Object.keys(COLS).find(k=>COLS[k]===c&&ROWS[k]===r);NUM[k]=r*3+c+1}));
  [0,1,2].forEach(c=>{h+=`<div class="qcolumn"><div class="qhead">${["Understand","Question","Shape"][c]}</div>`;
   [0,1].forEach(r=>{const k=Object.keys(COLS).find(k=>COLS[k]===c&&ROWS[k]===r);const ns=MN.filter(n=>n.g===k).sort((a,b)=>rank(b)-rank(a)||a.l.localeCompare(b.l));
@@ -1104,6 +1106,7 @@ function markGrid(f){const G=document.getElementById("qgrid");if(!G)return;const
  G.classList.toggle("searching",!!q);G.querySelectorAll(".qc").forEach(c=>{c.classList.toggle("on",String(sel)==="reg:"+c.dataset.r);const m=c.querySelector(".qmore");if(!m)return;const x=[...c.querySelectorAll("li.xtra")].filter(li=>!li.hidden);if(x.some(li=>li.querySelector(".sel,.rt")))c.classList.add("open");const op=c.classList.contains("open");m.hidden=!x.length;m.setAttribute("aria-expanded",op);m.textContent=op?"Show fewer":`and ${x.length} more`})}
 document.getElementById("qgrid").addEventListener("click",e=>{const b=e.target.closest("button.qi");if(b){select(b.dataset.id,true);return}
  const r=e.target.closest("button[data-reg]");if(r){select("reg:"+r.dataset.reg);return}
+ const gl=e.target.closest(".qglance");if(gl){select("reg:all");return}
  const mo=e.target.closest(".qmore");if(mo){mo.closest(".qc").classList.toggle("open");markGrid();return}
  const g=e.target.closest("button[data-route-go]");if(g){setRoute(+g.dataset.routeGo);return}});
 document.getElementById("qgrid").addEventListener("mouseover",e=>{const b=e.target.closest("button.qi");document.querySelectorAll("#qgrid .qi.rel2").forEach(x=>x.classList.remove("rel2"));if(b)document.querySelectorAll("#qgrid .qi").forEach(x=>{if(nb[b.dataset.id]&&nb[b.dataset.id].has(x.dataset.id))x.classList.add("rel2")})});
