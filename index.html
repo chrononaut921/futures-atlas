@@ -1051,6 +1051,13 @@ details.ego summary::after{content:" +";}details.ego[open] summary::after{conten
 .fml{font-size:clamp(14px,1.75cqi,19px)!important;max-width:24cqi}
 .fml small{font-size:clamp(11.5px,1.3cqi,14px)!important}
 @media(max-width:760px){.fmframe{padding-top:14px!important;padding-left:0!important}.fmscroll{padding-top:36px!important;padding-left:36px!important}.fml{font-size:15px!important;max-width:170px}}
+/* Start here: one line, route first */
+.qstart.qstart2{display:flex!important;align-items:baseline;flex-wrap:wrap;gap:6px 28px;padding:16px 0!important}
+.qstart2 .qsh{display:flex;align-items:baseline;gap:6px 14px;flex-wrap:wrap;margin:0!important;flex:1 1 420px}
+.qstart2 .qsh b{font:400 22px/1.1 var(--serif)}
+.qstart2 .qsh span{font:400 14.5px/1.4 var(--sans);color:var(--soft)}
+.qstart2 .qroute{font-weight:600}
+.qstart2 .qroute,.qstart2 .qglance{white-space:nowrap}
 
 </style>
 <script>
@@ -1649,7 +1656,7 @@ function fieldOverview(){const X=x=>(x+1)/2*100,Y=y=>(1-y)/2*100,Q=k=>`light-dar
 <div class="fmcap"><p>Atlas interpretation, not an official structure. The zones overlap and shift with each project: the same practice can be run by a ministry or by a community. Colour shows which of the six questions each practice sits under. A related directory of people and organisations is the School of International Futures' <a href="https://foresight.directory/" target="_blank" rel="noopener">Foresight Directory</a>. How researchers divide futures studies itself: <button class="ovapp" type="button">approaches to futures studies →</button></p><div class="fmkey">${keys}</div></div></section>`}
 function drawGrid(){const G=document.getElementById("qgrid");if(!G)return;
  const core=["cone","tenets","vsforecast"].map(id=>byId[id]);let num=0;
- let h=`<div class="qstart"><div class="qsh"><b>Start here</b><span>${esc(RQ.core)}</span><button class="qglance" type="button">The field at a glance →</button></div><ul>${core.map(n=>qrow(n,false)).join("")}</ul><button class="qroute" data-route-go="0">Take the guided route →</button></div>${fieldOverview()}<div class="qcols">`;
+ let h=`<div class="qstart qstart2"><div class="qsh"><b>Start here</b><span>A guided route of ten short stops, from basic ideas to methods you can use.</span></div><button class="qroute" data-route-go="0">Take the guided route →</button><button class="qglance" type="button">The field at a glance →</button></div>${fieldOverview()}<div class="qcols">`;
  const NUM={};[0,1].forEach(r=>[0,1,2].forEach(c=>{const k=Object.keys(COLS).find(k=>COLS[k]===c&&ROWS[k]===r);NUM[k]=r*3+c+1}));
  [0,1,2].forEach(c=>{h+=`<div class="qcolumn"><div class="qhead">${["Understand","Question","Shape"][c]}</div>`;
   [0,1].forEach(r=>{const k=Object.keys(COLS).find(k=>COLS[k]===c&&ROWS[k]===r);const ns=MN.filter(n=>n.g===k).sort((a,b)=>rank(b)-rank(a)||a.l.localeCompare(b.l));
