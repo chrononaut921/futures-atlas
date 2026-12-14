@@ -1043,6 +1043,14 @@ details.ego summary::after{content:" +";}details.ego[open] summary::after{conten
 .fmtag>em{padding:0 8px!important}
 .fmtag>span{padding:0 10px 0 0!important}
 @media(max-width:760px){.fmtag>em{padding:0 0 0 6px!important}}
+/* map axis labels: title horizontal above the axis, ends vertical; labels scale with the plot */
+.fmplot{container-type:inline-size}
+.fma-y{left:0!important;top:-30px!important;transform:none!important;writing-mode:horizontal-tb!important;display:block!important}
+.fma-t,.fma-b{left:-30px!important}
+.fmframe{padding-top:58px!important;padding-left:52px!important}
+.fml{font-size:clamp(14px,1.75cqi,19px)!important;max-width:24cqi}
+.fml small{font-size:clamp(11.5px,1.3cqi,14px)!important}
+@media(max-width:760px){.fmframe{padding-top:14px!important;padding-left:0!important}.fmscroll{padding-top:36px!important;padding-left:36px!important}.fml{font-size:15px!important;max-width:170px}}
 
 </style>
 <script>
@@ -1637,7 +1645,7 @@ function fieldOverview(){const X=x=>(x+1)/2*100,Y=y=>(1-y)/2*100,Q=k=>`light-dar
 <div class="fmframe"><div class="fmtag"><button class="ovt" type="button" data-id="fs">Futures studies</button><em>and related practices</em><span>ways people investigate, imagine and shape possible futures</span></div>
 <p class="fmswipe">Swipe to see the whole map.</p><div class="fmscroll"><div class="fmplot">${svg}${labs}
 <div class="fma fma-l">← informing decisions</div><div class="fma fma-x">Main emphasis</div><div class="fma fma-r">shaping cultural imagination →</div>
-<div class="fma fma-t">set by specialists or offices →</div><div class="fma fma-y">Who sets the agenda?</div><div class="fma fma-b">← set by communities</div></div></div></div>
+<div class="fma fma-y">Who sets the agenda?</div><div class="fma fma-t">specialists or offices →</div><div class="fma fma-b">← communities</div></div></div></div>
 <div class="fmcap"><p>Atlas interpretation, not an official structure. The zones overlap and shift with each project: the same practice can be run by a ministry or by a community. Colour shows which of the six questions each practice sits under. A related directory of people and organisations is the School of International Futures' <a href="https://foresight.directory/" target="_blank" rel="noopener">Foresight Directory</a>. How researchers divide futures studies itself: <button class="ovapp" type="button">approaches to futures studies →</button></p><div class="fmkey">${keys}</div></div></section>`}
 function drawGrid(){const G=document.getElementById("qgrid");if(!G)return;
  const core=["cone","tenets","vsforecast"].map(id=>byId[id]);let num=0;
@@ -2009,6 +2017,7 @@ const LIB=[
 {id:"frm",k:"read",f:"Methods encyclopedia",l:"Futures Research Methodology 3.0",by:"Jerome Glenn & Theodore Gordon (eds.), Millennium Project",yr:"2009",d:"Thirty-nine chapters covering the main futures methods, from the Futures Wheel to cross-impact analysis.",a:["fwheel","glenn","crossimpact","morph","delphi"]},
 {id:"bellbook",k:"read",f:"Book",l:"Foundations of Futures Studies",by:"Wendell Bell, Transaction Publishers (2 vols)",yr:"1997",free:0,d:"A systematic account of the purposes, methods, knowledge claims and ethics of futures studies.",a:["bell","fs","tenets"]},
 {id:"vsi",k:"read",f:"Book",l:"The Future: A Very Short Introduction",by:"Jennifer Gidley, Oxford University Press",free:0,d:"A compact introduction to the history and ideas of futures studies.",a:["gidley","fs"]},
+{id:"imaginable",k:"read",f:"Book",l:"Imaginable",by:"Jane McGonigal, Spiegel & Grau / Bantam Press",yr:"2022",free:0,d:"A popular, hands-on introduction to futures thinking from the Institute for the Future: spotting signals of change and running short simulations of possible futures in your own imagination.",u:"https://www.penguin.co.uk/books/446896/imaginable-by-mcgonigal-jane/9781787635623",a:["iftf","xf","games","scan"]},
 {id:"walking",k:"read",f:"Anthology",l:"Walking the Clouds",by:"Grace Dillon (ed.), University of Arizona Press",yr:"2012",free:0,d:"The first anthology of Indigenous science fiction, which helped spread the term Indigenous futurisms (coined by Dillon in 2003).",u:"https://www.e-flux.com/journal/120/417043/taking-the-fiction-out-of-science-fiction-a-conversation-about-indigenous-futurisms/",a:["indfut","dillon"]},
 /* Learn */
 {id:"fllplay",k:"learn",f:"Playbook",l:"Futures Literacy Laboratory Playbook",by:"UNESCO; Tamara Carleton & Riel Miller (eds.)",free:1,d:"Everything needed to co-design a Futures Literacy Lab: sample agendas, activities, planning tips and facilitator scripts.",u:"https://unesdoc.unesco.org/ark:/48223/pf0000385485",a:["unescofll","fl","miller"]},
@@ -2069,7 +2078,7 @@ LIB.push(
  WH.forEach(p=>{if(p.lib)return;p.lib=p.id;LIB.push({id:p.id,k:"place",f:{uni:"University programme",res:"Research institute",gov:"Public foresight body",net:"Network",stu:"Studio",cul:"Museum or venue"}[p.k],l:p.l,by:p.c,where:p.c,lang:p.lang,d:p.d,u:p.u,more:p.more,a:p.ref?[p.ref]:[],ac:p.v?["visit","read"]:p.k==="uni"?["learn","read"]:["read"],mode:p.v?"place":"hybrid"})});
  const MO={kbfs:"online",futuresj:"online",jfs:"online",fstig:"online",humanfutures:"online",coa:"online",clot:"online",frm:"online",fllplay:"online",ukkit:"online",opsi:"online",jfsteach:"online",hiig:"online",k12:"online",ttf:"online",thingonline:"online",bazaar:"online",cifskit:"online",
  specfut:"hybrid",wfsfjoin:"hybrid",apf:"hybrid",mpjoin:"hybrid",nfl:"place",superflux:"place",situationlab:"place",hrcfs:"place",iftfp:"hybrid",ffrc:"place",cifs:"hybrid",jbz:"place",longnowp:"hybrid",fgcw:"place",cff:"place",unescofl:"hybrid"};
- const MORE={iftfp:[["Futures Thinking course on Coursera (free to audit)","https://iftf.org/foresightessentials/for-individuals/futuresthinking-coursera"]],longnowp:[["Long Now Talks (podcast and video)","https://longnow.org/talks/"]]};
+ const MORE={iftfp:[["Futures Thinking course on Coursera (paid; first module free to preview)","https://iftf.org/foresightessentials/for-individuals/futuresthinking-coursera"]],longnowp:[["Long Now Talks (podcast and video)","https://longnow.org/talks/"]]};
  LIB.forEach(r=>{if(!r.ac)r.ac=AC[r.id]||[r.k==="studio"?"work":r.k==="place"?"visit":r.k];if(!r.mode)r.mode=MO[r.id]||"";if(MORE[r.id])r.more=MORE[r.id]})}
 const libFor=id=>LIB.filter(r=>r.a.includes(id));
 const ACCESS=r=>r.free===1?"Free to access":r.free===0?"Subscription or paid":"";
