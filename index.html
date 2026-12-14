@@ -717,7 +717,7 @@ body:not(.sub-tools) #lab{display:none!important}
 .map,#qgrid{border:0!important;background:transparent!important}
 .qcolumn+.qcolumn{border-left:0!important}.qc+.qc{border-top:0!important}
 .panel[data-r]::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:var(--rc)}
-.panel[data-r]{position:relative}
+.panel:not(.sheet)[data-r]{position:relative}
 .panel[data-r]::after{content:"";position:absolute;top:22px;right:92px;width:34px;height:34px;background:var(--rc);-webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
 .panel[data-r=likely]::after{-webkit-mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2048%2048%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%2024h12%22/%3E%3Cpath%20d%3D%22M15%2024C24%2024%2030%209%2041%208%22/%3E%3Cpath%20d%3D%22M15%2024C25%2024%2031%2017%2041%2016%22/%3E%3Cpath%20d%3D%22M15%2024h26%22/%3E%3Cpath%20d%3D%22M15%2024C25%2024%2031%2031%2041%2032%22/%3E%3Cpath%20d%3D%22M15%2024C24%2024%2030%2039%2041%2040%22/%3E%3Ccircle%20cx%3D%2243%22%20cy%3D%228%22%20r%3D%222%22/%3E%3Ccircle%20cx%3D%2243%22%20cy%3D%2216%22%20r%3D%222%22/%3E%3Ccircle%20cx%3D%2243%22%20cy%3D%2224%22%20r%3D%222%22/%3E%3Ccircle%20cx%3D%2243%22%20cy%3D%2232%22%20r%3D%222%22/%3E%3Ccircle%20cx%3D%2243%22%20cy%3D%2240%22%20r%3D%222%22/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2048%2048%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%2024h12%22/%3E%3Cpath%20d%3D%22M15%2024C24%2024%2030%209%2041%208%22/%3E%3Cpath%20d%3D%22M15%2024C25%2024%2031%2017%2041%2016%22/%3E%3Cpath%20d%3D%22M15%2024h26%22/%3E%3Cpath%20d%3D%22M15%2024C25%2024%2031%2031%2041%2032%22/%3E%3Cpath%20d%3D%22M15%2024C24%2024%2030%2039%2041%2040%22/%3E%3Ccircle%20cx%3D%2243%22%20cy%3D%228%22%20r%3D%222%22/%3E%3Ccircle%20cx%3D%2243%22%20cy%3D%2216%22%20r%3D%222%22/%3E%3Ccircle%20cx%3D%2243%22%20cy%3D%2224%22%20r%3D%222%22/%3E%3Ccircle%20cx%3D%2243%22%20cy%3D%2232%22%20r%3D%222%22/%3E%3Ccircle%20cx%3D%2243%22%20cy%3D%2240%22%20r%3D%222%22/%3E%3C/svg%3E")}
 .panel[data-r=whole]::after{-webkit-mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2048%2048%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2217%22%20cy%3D%2219%22%20r%3D%2212%22/%3E%3Ccircle%20cx%3D%2231%22%20cy%3D%2219%22%20r%3D%2212%22/%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%2231%22%20r%3D%2212%22/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2048%2048%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2217%22%20cy%3D%2219%22%20r%3D%2212%22/%3E%3Ccircle%20cx%3D%2231%22%20cy%3D%2219%22%20r%3D%2212%22/%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%2231%22%20r%3D%2212%22/%3E%3C/svg%3E")}
@@ -936,6 +936,35 @@ details.ego summary::after{content:" +";}details.ego[open] summary::after{conten
 .lrw .lgo{font-size:13px;font-weight:600;color:var(--accent)!important;text-decoration:none;border:0;padding:0;white-space:nowrap;background:none}
 .lrw .lgo:hover{text-decoration:underline}
 
+/* entry band follows the title block (works with guided-route bar above it) */
+.panel[data-r]{background:var(--card)!important;padding-top:22px!important}
+.panel[data-r]::after{display:none!important}
+.panel[data-r] .pills,.panel[data-r] h2{background:var(--F);margin-left:-22px!important;margin-right:-22px!important;padding-left:22px!important;padding-right:86px!important;position:relative}
+.panel[data-r] .pills{padding-top:16px;padding-bottom:6px;margin-bottom:0!important}
+.panel[data-r] h2{margin-top:0!important;padding-bottom:18px!important;min-height:0!important}
+.panel[data-r] h2::after{content:"";position:absolute;right:24px;bottom:18px;width:46px;height:46px;background:#f7f3ea;-webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+.panel[data-r=likely] h2::after{-webkit-mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2048%2048%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%2024h12%22/%3E%3Cpath%20d%3D%22M15%2024C24%2024%2030%209%2041%208%22/%3E%3Cpath%20d%3D%22M15%2024C25%2024%2031%2017%2041%2016%22/%3E%3Cpath%20d%3D%22M15%2024h26%22/%3E%3Cpath%20d%3D%22M15%2024C25%2024%2031%2031%2041%2032%22/%3E%3Cpath%20d%3D%22M15%2024C24%2024%2030%2039%2041%2040%22/%3E%3Ccircle%20cx%3D%2243%22%20cy%3D%228%22%20r%3D%222%22/%3E%3Ccircle%20cx%3D%2243%22%20cy%3D%2216%22%20r%3D%222%22/%3E%3Ccircle%20cx%3D%2243%22%20cy%3D%2224%22%20r%3D%222%22/%3E%3Ccircle%20cx%3D%2243%22%20cy%3D%2232%22%20r%3D%222%22/%3E%3Ccircle%20cx%3D%2243%22%20cy%3D%2240%22%20r%3D%222%22/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2048%2048%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%2024h12%22/%3E%3Cpath%20d%3D%22M15%2024C24%2024%2030%209%2041%208%22/%3E%3Cpath%20d%3D%22M15%2024C25%2024%2031%2017%2041%2016%22/%3E%3Cpath%20d%3D%22M15%2024h26%22/%3E%3Cpath%20d%3D%22M15%2024C25%2024%2031%2031%2041%2032%22/%3E%3Cpath%20d%3D%22M15%2024C24%2024%2030%2039%2041%2040%22/%3E%3Ccircle%20cx%3D%2243%22%20cy%3D%228%22%20r%3D%222%22/%3E%3Ccircle%20cx%3D%2243%22%20cy%3D%2216%22%20r%3D%222%22/%3E%3Ccircle%20cx%3D%2243%22%20cy%3D%2224%22%20r%3D%222%22/%3E%3Ccircle%20cx%3D%2243%22%20cy%3D%2232%22%20r%3D%222%22/%3E%3Ccircle%20cx%3D%2243%22%20cy%3D%2240%22%20r%3D%222%22/%3E%3C/svg%3E")}
+.panel[data-r=whole] h2::after{-webkit-mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2048%2048%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2217%22%20cy%3D%2219%22%20r%3D%2212%22/%3E%3Ccircle%20cx%3D%2231%22%20cy%3D%2219%22%20r%3D%2212%22/%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%2231%22%20r%3D%2212%22/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2048%2048%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2217%22%20cy%3D%2219%22%20r%3D%2212%22/%3E%3Ccircle%20cx%3D%2231%22%20cy%3D%2219%22%20r%3D%2212%22/%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%2231%22%20r%3D%2212%22/%3E%3C/svg%3E")}
+.panel[data-r=together] h2::after{-webkit-mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2048%2048%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M24.0%208.0%20L40.2%2019.7%20L34.0%2038.8%20L14.0%2038.8%20L7.8%2019.7%20Z%22/%3E%3Ccircle%20cx%3D%2224.0%22%20cy%3D%228.0%22%20r%3D%223.6%22%20fill%3D%22%23000%22/%3E%3Ccircle%20cx%3D%2240.2%22%20cy%3D%2219.7%22%20r%3D%223.6%22%20fill%3D%22%23000%22/%3E%3Ccircle%20cx%3D%2234.0%22%20cy%3D%2238.8%22%20r%3D%223.6%22%20fill%3D%22%23000%22/%3E%3Ccircle%20cx%3D%2214.0%22%20cy%3D%2238.8%22%20r%3D%223.6%22%20fill%3D%22%23000%22/%3E%3Ccircle%20cx%3D%227.8%22%20cy%3D%2219.7%22%20r%3D%223.6%22%20fill%3D%22%23000%22/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2048%2048%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M24.0%208.0%20L40.2%2019.7%20L34.0%2038.8%20L14.0%2038.8%20L7.8%2019.7%20Z%22/%3E%3Ccircle%20cx%3D%2224.0%22%20cy%3D%228.0%22%20r%3D%223.6%22%20fill%3D%22%23000%22/%3E%3Ccircle%20cx%3D%2240.2%22%20cy%3D%2219.7%22%20r%3D%223.6%22%20fill%3D%22%23000%22/%3E%3Ccircle%20cx%3D%2234.0%22%20cy%3D%2238.8%22%20r%3D%223.6%22%20fill%3D%22%23000%22/%3E%3Ccircle%20cx%3D%2214.0%22%20cy%3D%2238.8%22%20r%3D%223.6%22%20fill%3D%22%23000%22/%3E%3Ccircle%20cx%3D%227.8%22%20cy%3D%2219.7%22%20r%3D%223.6%22%20fill%3D%22%23000%22/%3E%3C/svg%3E")}
+.panel[data-r=images] h2::after{-webkit-mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2048%2048%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%222%22%20y%3D%2212%22%20width%3D%2213%22%20height%3D%2224%22%20rx%3D%222%22/%3E%3Crect%20x%3D%2217.5%22%20y%3D%2212%22%20width%3D%2213%22%20height%3D%2224%22%20rx%3D%222%22/%3E%3Crect%20x%3D%2233%22%20y%3D%2212%22%20width%3D%2213%22%20height%3D%2224%22%20rx%3D%222%22/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2048%2048%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%222%22%20y%3D%2212%22%20width%3D%2213%22%20height%3D%2224%22%20rx%3D%222%22/%3E%3Crect%20x%3D%2217.5%22%20y%3D%2212%22%20width%3D%2213%22%20height%3D%2224%22%20rx%3D%222%22/%3E%3Crect%20x%3D%2233%22%20y%3D%2212%22%20width%3D%2213%22%20height%3D%2224%22%20rx%3D%222%22/%3E%3C/svg%3E")}
+.panel[data-r=whose] h2::after{-webkit-mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2048%2048%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%2033L44%2021%22/%3E%3Cpath%20d%3D%22M24%2027l-7%2015h14z%22/%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2224%22%20r%3D%227%22/%3E%3Ccircle%20cx%3D%2239%22%20cy%3D%2219%22%20r%3D%222.6%22/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2048%2048%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%2033L44%2021%22/%3E%3Cpath%20d%3D%22M24%2027l-7%2015h14z%22/%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2224%22%20r%3D%227%22/%3E%3Ccircle%20cx%3D%2239%22%20cy%3D%2219%22%20r%3D%222.6%22/%3E%3C/svg%3E")}
+.panel[data-r=tangible] h2::after{-webkit-mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2048%2048%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%2014c7-6%2014-6%2021%200s14%206%2021%200%22/%3E%3Cpath%20d%3D%22M3%2024c7-6%2014-6%2021%200s14%206%2021%200%22/%3E%3Cpath%20d%3D%22M3%2034c7-6%2014-6%2021%200s14%206%2021%200%22/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2048%2048%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%2014c7-6%2014-6%2021%200s14%206%2021%200%22/%3E%3Cpath%20d%3D%22M3%2024c7-6%2014-6%2021%200s14%206%2021%200%22/%3E%3Cpath%20d%3D%22M3%2034c7-6%2014-6%2021%200s14%206%2021%200%22/%3E%3C/svg%3E")}
+.panel.sheet[data-r] .pills,.panel.sheet[data-r] h2{margin-left:-22px!important;margin-right:-22px!important}
+.panel[data-r] .sheetclose{background:var(--F)!important;color:#f7f3ea!important;border-color:#f7f3ea!important}
+.panel.drawer[data-r] .pills,.panel.drawer[data-r] h2{margin-left:-28px!important;margin-right:-28px!important;padding-left:28px!important}
+.panel.sheet[data-r] .pills{background:transparent!important;padding-top:0!important;padding-right:0!important}
+.panel.sheet[data-r] .pills,.panel.sheet[data-r] .pills *{color:var(--ink)!important}
+.panel.sheet[data-r] h2{padding-top:16px!important}
+.panel[data-r] .pills{background:transparent!important;padding-top:0!important;padding-right:0!important;margin-bottom:10px!important}
+.panel[data-r] .pills,.panel[data-r] .pills *{color:var(--ink)!important}
+.panel[data-r] h2{padding-top:16px!important;clear:both}
+.panel[data-r] .sheetclose{background:var(--card)!important;color:var(--ink)!important;border-color:var(--line)!important}
+
+.nomatch{font:15px Inter,sans-serif;color:var(--ink);margin:10px 0;padding:10px 14px;border-left:3px solid var(--ink);background:color-mix(in srgb,var(--ink) 5%,transparent)}
+
+.conn button .qd{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--k);margin-left:8px;vertical-align:middle;flex:none}
+.srq{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
 </style>
 <script>
 {
@@ -1094,6 +1123,7 @@ cap:"Experts estimate anonymously. After each round they see a statistical summa
 src:"Dalkey &amp; Helmer, ‘An experimental application of the Delphi method to the use of experts’, <i>Management Science</i> 9(3), 458–467, 1963; Linstone &amp; Turoff (eds), <i>The Delphi Method: Techniques and Applications</i>, Addison-Wesley, 1975."}
 };
 
+let routing=0;
 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const store={get(k,d){try{const v=localStorage.getItem("atlas2-"+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem("atlas2-"+k,JSON.stringify(v))}catch(e){}}};
@@ -1385,7 +1415,7 @@ function resize(){svg.classList.toggle("small",svg.clientWidth<640);fonts()}
 new ResizeObserver(resize).observe(svg);
 
 const shapeIcon=t=>`<svg class="si" viewBox="0 0 20 20" aria-hidden="true">${shape({t},10,10,6,"currentColor")}</svg>`;
-const btn=x=>`<button data-go="${x.id}">${onMap(x)?shapeIcon(x.t):""}${esc(x.l)}</button>`;
+const btn=x=>`<button data-go="${x.id}">${onMap(x)?shapeIcon(x.t):""}${esc(x.l)}${REG[x.g]&&["likely","whole","together","images","whose","tangible"].includes(x.g)?`<i class="qd" style="--k:var(--c-${x.g})" title="${esc(REG[x.g][0])}" aria-hidden="true"></i><span class="srq">, ${esc(REG[x.g][0])}</span>`:""}</button>`;
 function panelNew(){return `<div class="pills"><span class="pill">Start here</span></div><h2>New here?</h2>
  <p class="sum">Futures studies is the careful study of possible, probable and preferable futures. A key idea in the field: there are no facts about the future yet, only ideas about it.</p>
  <div class="doors"><button class="primary" data-route-go="0"><b>Start with the basics</b><span>A guided route of ${ROUTES[0].p.length} introductory stops</span></button>
@@ -1426,7 +1456,7 @@ function renderPanel(){
   ${(()=>{const rs=libFor(n.id);return rs.length?`<details class="fold"><summary>Read, learn, join <small>${rs.length}</small></summary><div class="res">${rs.map(r=>`<button data-lib="${r.id}"><b>${esc(r.l)}</b><span>${esc(r.f||"")}</span></button>`).join("")}</div></details>`:""})()}`}
 function fold(t,arr){return arr.length?`<details class="fold"><summary>${t} <small>${arr.length}</small></summary><div class="conn">${arr.map(btn).join("")}</div></details>`:""}
 function hashFor(id){return id==="new"?"#ideas":String(id).startsWith("reg:")?"#q/"+id.slice(4):"#idea/"+id}
-function select(id,keepZoom){sel=id;if(/^#(idea|q\/|ideas$)/.test(location.hash)||location.hash==="")history.replaceState(null,"",hashFor(id));store.set("sel",id);renderPanel();mark();renderCrumbs();openSheet();if(view!=="map")renderList();
+function select(id,keepZoom){sel=id;if(route>=0){const ri=ROUTES[route].p.indexOf(id);if(ri>=0)rstep=ri}if(/^#(idea|q\/|ideas$|field$)/.test(location.hash)||location.hash===""){const h=hashFor(id);if(location.hash!==h){if(routing)history.replaceState(history.state,"",h);else history.pushState({atlas:1},"",h)}}store.set("sel",id);renderPanel();mark();renderCrumbs();openSheet();if(view!=="map")renderList();
  if(String(id).startsWith("reg:")){const k=id.slice(4);if(k!=="all"&&view==="map")zoomTo(k);return}
  const n=byId[id];if(n&&onMap(n)&&!keepZoom&&zoomReg&&n.g!==zoomReg)zoomTo(n.g)}
 
@@ -1447,7 +1477,7 @@ panel.addEventListener("click",e=>{const b=e.target.closest("button[data-go]");i
  const s=e.target.closest("button[data-step]");if(s){goStep(+s.dataset.step);return}
  const nv=e.target.closest("button[data-rnav]");if(nv){if(nv.dataset.rnav==="x"){setRoute(-1)}else goStep(rstep+ +nv.dataset.rnav)}});
 
-function goStep(i){const R=ROUTES[route];rstep=Math.max(0,Math.min(R.p.length-1,i));sel=R.p[rstep];store.set("sel",sel);renderPanel();mark();renderCrumbs();openSheet()}
+function goStep(i){const R=ROUTES[route];rstep=Math.max(0,Math.min(R.p.length-1,i));sel=R.p[rstep];store.set("sel",sel);if(/^#(idea|q\/|ideas$|field$)/.test(location.hash)||location.hash===""){const h=hashFor(sel);if(location.hash!==h){if(routing)history.replaceState(history.state,"",h);else history.pushState({atlas:1},"",h)}}renderPanel();mark();renderCrumbs();openSheet()}
 function setRoute(i){const rb=document.getElementById("routeBtn");rb.textContent=i>=0?"Route: "+ROUTES[i].n:"Guided routes";rb.classList.toggle("on",i>=0);if(i>=0&&view!=="map")setView("map");route=i;rstep=0;document.querySelectorAll("#routes button").forEach((b,j)=>b.setAttribute("aria-pressed",j===i));if(i>=0){zoomTo(null);goStep(0)}else{renderPanel();mark()}}
 const routesEl=document.getElementById("routes");
 routesEl.innerHTML=ROUTES.map((r,i)=>`<button aria-pressed="false" data-route="${i}"><b>${esc(r.n)}</b><span>${esc(r.d)} · ${r.p.length} stops</span></button>`).join("");
@@ -1459,7 +1489,7 @@ typesEl.innerHTML=["I","M","D","P"].map(k=>`<button aria-pressed="true" data-t="
 typesEl.addEventListener("click",e=>{const g=e.target.closest("button[data-dgf]");if(g){dgOnly=dgOnly?0:1;g.setAttribute("aria-pressed",!!dgOnly);document.getElementById("qgrid").classList.toggle("dgonly",!!dgOnly);mark();return}const b=e.target.closest("button[data-t]");if(!b)return;const k=b.dataset.t;tOn[k]=tOn[k]?0:1;b.setAttribute("aria-pressed",!!tOn[k]);mark()});
 const match=q=>N.find(n=>n.l.toLowerCase().startsWith(q))||N.find(n=>n.l.toLowerCase().includes(q))||N.find(n=>n.s.toLowerCase().includes(q));
 find.addEventListener("input",()=>{mark()});
-find.addEventListener("keydown",e=>{if(e.key==="Enter"){const q=find.value.trim().toLowerCase();const m=q&&match(q);if(m){if(onMap(m)){if(view!=="map")setView("map");select(m.id,true);zoomTo(m.g);mark(m.id)}else{select(m.id,true)}}}});
+find.addEventListener("keydown",e=>{if(e.key==="Enter"){const q=find.value.trim().toLowerCase();const ok=n=>!!document.querySelector(`#qgrid .qi[data-id="${n.id}"]`)?!document.querySelector(`#qgrid .qi[data-id="${n.id}"]`).closest("li").hidden:(tOn[n.t]!==0&&(!dgOnly||DIAG[n.id]));const m=q&&(N.filter(ok).find(n=>n.l.toLowerCase().startsWith(q))||N.filter(ok).find(n=>n.l.toLowerCase().includes(q))||N.filter(ok).find(n=>n.s.toLowerCase().includes(q)));if(m){if(onMap(m)){if(view!=="map")setView("map");select(m.id,true);zoomTo(m.g);mark(m.id)}else{select(m.id,true)}}}});
 /* plural navigation: map, people, timeline, A–Z */
 let view="map";const lv=document.getElementById("listView"),mapFig=document.getElementById("mapFig"),legend=document.getElementById("legend");
 const dotS=n=>onMap(n)?shapeIcon(n.t):`<i class="pdot${n.t==="O"?" sq":""}"></i>`;
@@ -1499,7 +1529,7 @@ const mqSheet=matchMedia("(max-width:700px)");let sheetReady=false;
 function setupSheet(){panel.classList.toggle("sheet",mqSheet.matches);panel.classList.toggle("drawer",!mqSheet.matches)}
 function openSheet(){if(sheetReady){panel.classList.add("open");document.querySelector(".atlas").classList.add("pon")}}
 mqSheet.addEventListener("change",setupSheet);setupSheet();
-panel.addEventListener("click",e=>{if(e.target.closest(".sheetclose")){panel.classList.remove("open");document.querySelector(".atlas").classList.remove("pon");history.replaceState(null,"","#ideas")}});
+panel.addEventListener("click",e=>{if(e.target.closest(".sheetclose")){panel.classList.remove("open");document.querySelector(".atlas").classList.remove("pon");if(history.state&&history.state.atlas&&/^#(idea|q)\//.test(location.hash))history.back();else history.replaceState(null,"","#ideas")}});
 
 /* ---------- v7: the question grid (named lists instead of dots) ---------- */
 const QORDER=[0,1].flatMap(r=>[0,1,2].map(c=>Object.keys(COLS).find(k=>COLS[k]===c&&ROWS[k]===r)));
@@ -2087,7 +2117,7 @@ function renderIndex(){const s=ixFind.value.trim().toLowerCase(),rs=IX.filter(r=
  const groups={};rs.forEach(r=>(groups[L1(r.l)]=groups[L1(r.l)]||[]).push(r));
  ixLetters.innerHTML=["#",..."ABCDEFGHIJKLMNOPQRSTUVWXYZ"].map(c=>groups[c]?`<a href="#index" data-jump="${c}">${c}</a>`:`<span>${c}</span>`).join("");
  ixList.innerHTML=Object.keys(groups).sort().map(c=>`<h3 class="ixl" id="ix-${c==="#"?"num":c}">${c}</h3>`+groups[c].map(r=>`<div class="ixr"><button ${r.id?`data-id="${r.id}"`:`data-lib="${r.lib}"`}>${esc(r.l)}</button><span class="ty">${IXT[r.k]}</span><span class="dt">${esc(r.d||"")}</span>${r.u?`<a href="${esc(r.u)}" target="_blank" rel="noopener" aria-label="Website of ${esc(r.l)}">↗</a>`:"<span></span>"}</div>`).join("")).join("")||`<p class="empty">Nothing matches.</p>`}
-ixTypes.addEventListener("click",e=>{const b=e.target.closest("button[data-k]");if(!b)return;ixk=b.dataset.k;ixTypes.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.k===ixk));renderIndex()});
+ixTypes.addEventListener("click",e=>{const b=e.target.closest("button[data-k]");if(!b)return;ixk=b.dataset.k;ixTypes.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.k===ixk));renderIndex();history.replaceState(null,"",ixk==="all"?"#index":"#index/"+ixk)});
 ixFind.addEventListener("input",renderIndex);
 ixLetters.addEventListener("click",e=>{const a=e.target.closest("a[data-jump]");if(!a)return;e.preventDefault();const c=a.dataset.jump;document.getElementById("ix-"+(c==="#"?"num":c)).scrollIntoView({behavior:"smooth",block:"start"})});
 ixList.addEventListener("click",e=>{const b=e.target.closest("button[data-id],button[data-lib]");if(!b)return;if(b.dataset.id)location.hash="#idea/"+b.dataset.id;else goLib(b.dataset.lib)});
@@ -2095,23 +2125,27 @@ renderIndex();
 /* pages */
 const PAGES=["ideas","diagrams","library","index","about"],ALIAS={diagram:"diagrams",figures:"diagrams","":"ideas",field:"ideas",q:"ideas",top:"ideas",atlas:"ideas",idea:"ideas",tools:"ideas",tool:"ideas",lab:"ideas",method:"ideas",methods:"ideas",directory:"library",sources:"about",contribute:"about"};
 let curPage=null;
-function route_(){const raw=decodeURIComponent(location.hash.slice(1)),[p,arg]=raw.split("/");let pg=ALIAS[p]!==undefined?ALIAS[p]:p;if(!PAGES.includes(pg))pg="ideas";
+function route_(){let raw;try{raw=decodeURIComponent(location.hash.slice(1))}catch(_){raw=location.hash.slice(1)}routing=1;try{route2_(raw)}finally{routing=0}}
+function routeActive(){return typeof route!=="undefined"&&route>=0}
+function route2_(raw){const [p,arg]=raw.split("/");let pg=ALIAS[p]!==undefined?ALIAS[p]:p;if(!PAGES.includes(pg))pg="ideas";
  const changed=pg!==curPage;curPage=pg;{const A=document.querySelector(".atlas");if(A&&typeof panel!=="undefined")A.classList.toggle("pon",panel.classList.contains("open"))}
  document.querySelectorAll(".page").forEach(e=>e.classList.toggle("on",e.dataset.page===pg));
  document.querySelectorAll(".tblinks a").forEach(a=>{if(a.dataset.nav===pg)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
  document.title=pg==="ideas"?"Futures Atlas · An open guide to futures studies":({diagrams:"Diagrams",library:"Library",index:"Index",about:"About"})[pg]+" · Futures Atlas";
  if(pg==="ideas"){const tools=["tools","tool","lab","method","methods"].includes(p);
   if(tools){const i=arg?F.findIndex(f=>f.id===arg):-1;if(i>=0&&i!==lf)setLab(i,0);setSub("tools")}
-  else{setSub("ideas");if(p==="idea"&&byId[arg]&&sel!==arg)select(arg);if(p==="q"&&COLS[arg]!==undefined&&sel!=="reg:"+arg)select("reg:"+arg);if(p==="q"&&arg==="all"&&sel!=="reg:all")select("reg:all");if(p==="field")setTimeout(()=>toggleOv(true),50)}}
+  else{setSub("ideas");const PO=panel.classList.contains("open");if((p==="ideas"||p==="")&&PO){panel.classList.remove("open");document.querySelector(".atlas").classList.remove("pon")}if(p==="idea"&&byId[arg]&&(sel!==arg||!PO))select(arg);if(p==="q"&&(COLS[arg]!==undefined||arg==="core")&&(sel!=="reg:"+arg||!PO))select("reg:"+arg);if(p==="q"&&arg==="all"&&(sel!=="reg:all"||!PO))select("reg:all");if(p==="field")setTimeout(()=>toggleOv(true),50)}}
  if(pg==="index"){const t=IXT[arg]?arg:"all";if(t!==ixk||changed){ixk=t;ixTypes.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.k===ixk));renderIndex()}}
  if(pg==="diagrams"&&typeof renderDiagrams==="function")renderDiagrams(DIAG[arg]?arg:null);
  if(pg==="library")setLibView(arg==="world"||p==="directory"&&arg==="where"?"world":"list");
- if(changed&&!(pg==="ideas"&&p==="idea"))window.scrollTo(0,0)}
+ if(changed&&!(pg==="ideas"&&(p==="idea"||p==="q")))window.scrollTo(0,0);
+ if(changed&&pg==="ideas"&&(p==="idea"||p==="q")&&!panel.classList.contains("sheet")){const A=document.querySelector(".atlas");if(A)window.scrollTo(0,A.getBoundingClientRect().top+scrollY-70)}}
 window.addEventListener("hashchange",route_);
 route_();
 
 /* ---- diagram library: shared helpers (block-level so routing can call them early) ---- */
 window.DIAG=DIAG;
+function dgIds(s,suf){return s.replace(/ aria-labelledby="([^"]*)"/," aria-labelledby=\"$1-"+suf+"\"").replace(/<title id="([^"]*)"/,"<title id=\"$1-"+suf+"\"")}
 function dgPlain(h){const t=document.createElement("div");t.innerHTML=h;return t.textContent}
 function dgCite(id){const d=DIAG[id];return `Futures Atlas (2026). ‘${d.t}’ [diagram]. ${d.kind==="adapt"?"Adapted from":"Based on"} ${d.short}. https://futuresatlas.org/#diagram/${id}.`}
 function dgActions(id,big){return `<div class="dga"><button class="dgzoom" type="button" data-dg="${id}">Enlarge</button>${big?"":`<a class="dgzoom" href="#diagram/${id}">Diagram page</a>`}<button class="dgzoom" type="button" data-cite="${id}">Cite</button><button class="dgzoom" type="button" data-share="${id}">Copy link</button></div><p class="lic">Drawn for Futures Atlas.</p>`}
@@ -2127,7 +2161,7 @@ function renderDiagrams(id){const P=document.getElementById("dgPage");if(!P)retu
  document.title=d.t+" · Diagrams · Futures Atlas";
  P.innerHTML=`<nav class="dgcrumb"><a href="#diagrams">← All diagrams</a><span><a href="#diagram/${prev}">Previous</a> · <a href="#diagram/${next}">Next</a></span></nav>
  <article class="dgdetail" style="${dgStyle(id)}"><div class="dgmain"><div class="dgh"><span class="dgt">${g?esc(REG[g][0]):"The basics"}</span><span class="dgk ${d.kind}" title="${DGK[d.kind][1]}">${DGK[d.kind][0]}</span></div><h2 class="ptitle">${d.t}</h2>
- <button class="dgbtn dgs" type="button" data-dg="${id}" aria-label="Enlarge diagram: ${d.t}">${d.svg}</button></div>
+ <button class="dgbtn dgs" type="button" data-dg="${id}" aria-label="Enlarge diagram: ${d.t}">${dgIds(d.svg,"d")}</button></div>
  <aside class="dgside dg"><p class="cap">${d.cap}</p><p class="src"><b>${d.kind==="adapt"?"Adapted from":"Based on"}</b>${d.src}</p>
  ${n?`<p><a class="dgentry" href="#idea/${id}">Read the entry: ${esc(n.l)} →</a></p>`:""}${dgActions(id,1)}<details class="dgcitebox"><summary>How to cite</summary><p>${dgCite(id)}</p></details></aside></article>`}
 /* Redesign 3b: panel colour, explanatory diagrams, collapsible connections, hover focus */
@@ -2137,7 +2171,7 @@ const NI={};N.forEach(n=>NI[n.id]=n);
 const escA=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");
 function figure(id){const d=DIAG[id];if(!d)return "";const k=DGK[d.kind];
  return `<figure class="dg" data-id="${id}"><div class="dgh"><span class="dgt">Diagram · ${d.t}</span><span class="dgk ${d.kind}" title="${escA(k[1])}">${k[0]}</span></div>
- <button class="dgbtn dgs" type="button" data-dg="${id}" aria-label="Enlarge diagram: ${escA(d.t)}">${d.svg}</button>
+ <button class="dgbtn dgs" type="button" data-dg="${id}" aria-label="Enlarge diagram: ${escA(d.t)}">${dgIds(d.svg,"p")}</button>
  <figcaption><p class="cap">${d.cap}</p><p class="src"><b>${d.kind==="adapt"?"Adapted from":"Based on"}</b>${d.src}</p>${dgActions(id)}</figcaption></figure>`}
 function ego(id){const nbs=[...(nb[id]||[])].filter(x=>NI[x]&&SIX.includes(NI[x].g)).slice(0,10);if(nbs.length<2)return "";
  const W=440,H=240,cx=W/2,cy=H/2,R=86,g=NI[id].g;let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${escA(NI[id].l)} and ${nbs.length} connected ideas, coloured by question">`;
@@ -2150,13 +2184,17 @@ function ego(id){const nbs=[...(nb[id]||[])].filter(x=>NI[x]&&SIX.includes(NI[x]
 function decorate(){const p=panel;if(!p)return;const n=NI[sel];
  if(n&&SIX.includes(n.g)){p.dataset.r=n.g;p.style.setProperty("--rc",`var(--c-${n.g})`)}else{delete p.dataset.r;p.style.removeProperty("--rc")}
  if(!n)return;const anchor=p.querySelector(".sum");if(!anchor)return;
- let html="";if(DIAG[n.id])html+=figure(n.id);html+=ego(n.id);if(html)anchor.insertAdjacentHTML("afterend",html)}
-const _rp=renderPanel;renderPanel=function(){_rp();decorate()};
+ let html="";if(DIAG[n.id])html+=figure(n.id);if(html)anchor.insertAdjacentHTML("afterend",html)}
+let _lastSel=null;
+const _rp=renderPanel;renderPanel=function(){const hadFocus=panel&&panel.contains(document.activeElement);_rp();decorate();
+ if(sel!==_lastSel){_lastSel=sel;if(panel)panel.scrollTop=0}
+ const n=NI[sel];if(curPage==="ideas"&&/^#(idea|q)\//.test(location.hash)){document.title=(n?n.l:String(sel).startsWith("reg:")&&REG[sel.slice(4)]?REG[sel.slice(4)][0]:"Ideas")+" · Futures Atlas"}
+ if(hadFocus&&!panel.contains(document.activeElement)){const h=panel.querySelector("h2");if(h){h.tabIndex=-1;h.focus({preventScroll:true})}}};
 /* lightbox */
 const box=document.createElement("dialog");box.className="dgbox";document.body.appendChild(box);
 document.addEventListener("click",e=>{const b=e.target.closest("[data-dg]");if(!b)return;const id=b.dataset.dg,d=DIAG[id];if(!d)return;
- const n=NI[id];box.style.setProperty("--F",n&&SIX.includes(n.g)?`var(--f-${n.g},var(--c-${n.g}))`:"var(--ink)");
- box.innerHTML=`<div class="in"><button class="x" type="button" aria-label="Close">Close ✕</button><div class="dgt">${DGK[d.kind][0]}</div><h2>${d.t}</h2><div class="dgs">${d.svg}</div><div class="dg" style="border:0"><p class="cap">${d.cap}</p><p class="src"><b>${d.kind==="adapt"?"Adapted from":"Based on"}</b>${d.src}</p></div></div>`;
+ box.setAttribute("style",dgStyle(id));box.setAttribute("aria-label",d.t);
+ box.innerHTML=`<div class="in"><button class="x" type="button" aria-label="Close">Close ✕</button><div class="dgt">${DGK[d.kind][0]}</div><h2>${d.t}</h2><div class="dgs">${d.svg.replace(/ aria-labelledby="([^"]*)"/," aria-labelledby=\"$1-big\"").replace(/<title id="([^"]*)"/,"<title id=\"$1-big\"")}</div><div class="dg" style="border:0"><p class="cap">${d.cap}</p><p class="src"><b>${d.kind==="adapt"?"Adapted from":"Based on"}</b>${d.src}</p></div></div>`;
  box.querySelector(".x").onclick=()=>box.close();box.showModal()});
 box.addEventListener("click",e=>{if(e.target===box)box.close()});
 /* hover focus in the grid */
@@ -2164,12 +2202,25 @@ const G=document.getElementById("qgrid");
 if(G){G.addEventListener("mouseover",e=>G.classList.toggle("focus",!!e.target.closest(".qi")));G.addEventListener("mouseleave",()=>G.classList.remove("focus"))}
 document.addEventListener("click",async e=>{const c=e.target.closest("[data-cite],[data-share]");if(!c)return;const id=c.dataset.cite||c.dataset.share;
  const txt=c.dataset.cite?dgCite(id):`https://futuresatlas.org/#diagram/${id}`;let ok=false;try{await navigator.clipboard.writeText(txt);ok=true}catch(_){}
- const old=c.textContent;c.textContent=ok?(c.dataset.cite?"Citation copied":"Link copied"):"Copy failed";setTimeout(()=>c.textContent=old,1800)});
+ if(!c.dataset.lbl)c.dataset.lbl=c.textContent;clearTimeout(c._t);c.textContent=ok?(c.dataset.cite?"Citation copied":"Link copied"):"Copy failed";c._t=setTimeout(()=>c.textContent=c.dataset.lbl,1800)});
 /* tools: take the colour of the question the tool's concept belongs to */
 const SIXT=["likely","whole","together","images","whose","tangible"];
 const _rl=renderLab;renderLab=function(){_rl();const f=F[lf];const n=N.find(x=>x.lab===f.id&&SIXT.includes(x.g));const L=document.getElementById("lab");
  if(L){if(n){L.style.setProperty("--T",`var(--f-${n.g})`);L.style.setProperty("--TL",`var(--c-${n.g})`)}else{L.style.setProperty("--T","var(--ink)");L.style.setProperty("--TL","var(--ink)")}}};
 renderLab();
+const _rl2=renderLab;renderLab=function(){_rl2();if(curPage==="ideas"&&/^#(tool|tools)\//.test(location.hash)&&F[lf])document.title=F[lf].name+" · Tools · Futures Atlas"};
+/* phone sheet: hidden sheet is inert; focus moves into it when opened and back when closed */
+let _opener=null;
+function syncSheet(){if(!panel)return;const sheet=panel.classList.contains("sheet"),open=panel.classList.contains("open");panel.inert=sheet&&!open;
+ if(sheet&&open&&!panel.contains(document.activeElement)){_opener=document.activeElement;const c=panel.querySelector(".sheetclose");if(c)c.focus({preventScroll:true})}
+ if(sheet&&!open&&_opener&&document.contains(_opener)){const o=_opener;_opener=null;if(panel.contains(document.activeElement)||document.activeElement===document.body)o.focus({preventScroll:true})}}
+if(panel){new MutationObserver(syncSheet).observe(panel,{attributes:true,attributeFilter:["class"]});syncSheet()}
+/* search: say so when nothing matches */
+(function(){const f=document.getElementById("find"),G=document.getElementById("qgrid");if(!f||!G)return;const msg=document.createElement("p");msg.className="nomatch";msg.setAttribute("role","status");msg.hidden=true;G.parentNode.insertBefore(msg,G);
+ const upd=()=>setTimeout(()=>{const q=f.value.trim();const any=[...G.querySelectorAll(".qi")].some(b=>!b.classList.contains("dim")&&!(b.closest("li")&&b.closest("li").hidden));msg.hidden=!q||any;if(!msg.hidden)msg.textContent=`Nothing matches “${q}”. Try a shorter word, or the Index.`},0);f.addEventListener("input",upd);const T=document.getElementById("types");if(T)T.addEventListener("click",upd)})();
+/* Escape closes the open entry panel (unless a dialog is open or the user is typing) */
+document.addEventListener("keydown",e=>{if(e.key!=="Escape"||document.querySelector("dialog[open]")||curPage!=="ideas"||[...document.querySelectorAll(".pop")].some(x=>x.offsetParent&&!x.hidden))return;const t=e.target;if(t&&/INPUT|TEXTAREA|SELECT/.test(t.tagName)&&t.value)return;
+ if(panel&&panel.classList.contains("open")){const c=panel.querySelector(".sheetclose");if(c){c.click();e.preventDefault()}}});
 renderPanel();
 })();
 
