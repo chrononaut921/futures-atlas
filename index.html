@@ -965,6 +965,44 @@ details.ego summary::after{content:" +";}details.ego[open] summary::after{conten
 .conn button .qd{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--k);margin-left:8px;vertical-align:middle;flex:none}
 .srq{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
+/* ===== Terrain homepage (14 Dec): each question a map region ===== */
+:root{--bg:light-dark(#f5f6f3,#121110);--card:light-dark(#fcfcfa,#211e1a);--line:light-dark(#dfe2de,#38332c);--pale:light-dark(#eaece8,#2a2621);--region:light-dark(#eef0ec,#24201c)}
+#qgrid .cx,#qgrid .figm,#qgrid .qc .qn,#qgrid .qc .qarr,#qgrid .qcolumn .qhead{display:none!important}
+#qgrid .qc{--Q:light-dark(var(--F),var(--rc));background:none!important;padding:34px 30px 40px!important;margin:0!important;position:relative;border:0!important;min-height:400px;isolation:isolate;overflow:hidden}
+#qgrid .qc::after{display:none!important}
+#qgrid .qc .terrain{position:absolute;inset:0;width:100%;height:100%;z-index:-1;color:var(--Q);opacity:.42;pointer-events:none;-webkit-mask-image:linear-gradient(100deg,rgba(0,0,0,.08) 0,rgba(0,0,0,.12) 42%,#000 78%);mask-image:linear-gradient(100deg,rgba(0,0,0,.08) 0,rgba(0,0,0,.12) 42%,#000 78%)}
+#qgrid .qc h3{background:none!important;padding:0!important;margin:0 0 18px!important;border:0!important;min-height:0!important}
+#qgrid .qc h3 button{color:var(--Q)!important;font:italic 400 clamp(25px,2.1vw,29px)/1.1 var(--serif)!important;letter-spacing:.005em!important;text-align:left}
+#qgrid .qc h3 button:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+#qgrid .qc ul{border:0!important;padding:0!important;margin:0!important}
+#qgrid .qc li{list-style:none}
+#qgrid .qc .qi{display:flex!important;align-items:baseline;gap:10px;width:100%;text-align:left;font:400 17.5px/1.25 var(--serif)!important;padding:5px 4px 5px 0!important;background:none!important;color:var(--ink)!important;text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--Q) 28%,transparent);text-decoration-thickness:1px;text-underline-offset:4px}
+#qgrid .qc .qi:hover{text-decoration-color:var(--Q)}
+#qgrid .qc .qi:focus-visible,#qgrid .qc h3 button:focus-visible,.qjump button:focus-visible{outline:2px solid var(--Q,var(--ink));outline-offset:2px}
+#qgrid .qc .qi .si{color:var(--Q)!important;opacity:1;flex:none;width:9px;height:9px;transform:translateY(-1px)}
+#qgrid .qc .qmore{background:none!important;font:italic 16.5px var(--serif)!important;color:var(--Q)!important;padding:6px 0!important}
+.qjump{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;margin:0 0 6px;border-bottom:1px solid var(--line)}
+.qjump button{--Q:light-dark(var(--F),var(--rc));text-align:left;background:none;border:0;border-top:3px solid var(--Q);padding:10px 14px 12px 0;font:italic 400 16px/1.2 var(--serif);color:var(--Q);cursor:pointer}
+.qjump button:hover{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:760px){.qjump{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}#qgrid .qc{padding:28px 4px 32px!important;min-height:0}#qgrid .qc .terrain{-webkit-mask-image:linear-gradient(100deg,rgba(0,0,0,.1) 0,rgba(0,0,0,.14) 55%,#000 100%);mask-image:linear-gradient(100deg,rgba(0,0,0,.1) 0,rgba(0,0,0,.14) 55%,#000 100%)}}
+.qjump button[data-jump=likely]{--F:var(--f-likely);--rc:var(--c-likely)}
+.qjump button[data-jump=whole]{--F:var(--f-whole);--rc:var(--c-whole)}
+.qjump button[data-jump=together]{--F:var(--f-together);--rc:var(--c-together)}
+.qjump button[data-jump=images]{--F:var(--f-images);--rc:var(--c-images)}
+.qjump button[data-jump=whose]{--F:var(--f-whose);--rc:var(--c-whose)}
+.qjump button[data-jump=tangible]{--F:var(--f-tangible);--rc:var(--c-tangible)}
+#qgrid .qc{scroll-margin-top:84px}
+#hkick{display:none!important}
+#qgrid .qc .qi .si{width:10px!important;height:10px!important;margin:0!important;overflow:visible}
+#qgrid .qc:focus{outline:none}
+#qgrid .qcols{position:relative;isolation:isolate}
+#qgrid .qcols>.terrain{position:absolute;left:0;top:0;z-index:-1;pointer-events:none;opacity:.5;overflow:visible}
+#qgrid .qc .terrain{display:none}
+#qgrid .qc{isolation:auto!important;overflow:visible!important}
+#qgrid{position:relative;isolation:isolate}
+#qgrid>.terrain{position:absolute;z-index:-1;pointer-events:none;opacity:.5;overflow:visible}
+@media print{#qgrid>.terrain{display:none}}
+
 </style>
 <script>
 {
@@ -2223,6 +2261,49 @@ document.addEventListener("keydown",e=>{if(e.key!=="Escape"||document.querySelec
  if(panel&&panel.classList.contains("open")){const c=panel.querySelector(".sheetclose");if(c){c.click();e.preventDefault()}}});
 renderPanel();
 })();
+
+/* ===== Terrain homepage: one continuous contour map under all six questions ===== */
+function terrainField(W,H){const hills=[[.12,.18,1],[.38,.62,-.8],[.66,.22,.9],[.9,.7,1.1],[.22,.9,.7],[.55,.45,.5],[.82,.08,-.6],[.05,.55,-.5],[.48,.95,.8]];
+ const S=Math.max(220,Math.min(W,H)*.32);
+ return (x,y)=>{let v=0;for(const[hx,hy,a]of hills){const dx=x-hx*W,dy=y-hy*H;v+=a*Math.exp(-(dx*dx+dy*dy)/(2*S*S))}
+  return v+.08*Math.sin(x/97+y/141)+.05*Math.sin(x/53-y/71)}}
+function contourPaths(W,H,step,levels){const f=terrainField(W,H),nx=Math.ceil(W/step)+1,ny=Math.ceil(H/step)+1,g=new Float32Array(nx*ny);let lo=1e9,hi=-1e9;
+ for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){const v=f(i*step,j*step);g[j*nx+i]=v;if(v<lo)lo=v;if(v>hi)hi=v}
+ let d="";for(let L=1;L<=levels;L++){const t=lo+(hi-lo)*L/(levels+1);
+  for(let j=0;j<ny-1;j++)for(let i=0;i<nx-1;i++){const a=g[j*nx+i],b=g[j*nx+i+1],c=g[(j+1)*nx+i+1],e=g[(j+1)*nx+i];
+   const pts=[];const x=i*step,y=j*step;
+   if((a<t)!==(b<t))pts.push([x+step*(t-a)/(b-a),y]);
+   if((b<t)!==(c<t))pts.push([x+step,y+step*(t-b)/(c-b)]);
+   if((c<t)!==(e<t))pts.push([x+step*(t-e)/(c-e),y+step]);
+   if((e<t)!==(a<t))pts.push([x,y+step*(t-a)/(e-a)]);
+   for(let k=0;k+1<pts.length;k+=2)d+=`M${pts[k][0].toFixed(1)} ${pts[k][1].toFixed(1)}L${pts[k+1][0].toFixed(1)} ${pts[k+1][1].toFixed(1)}`}}
+ return d}
+let terrainKey="",terrainD="";
+function drawTerrain(){const G=document.getElementById("qgrid"),cols=G&&G.querySelector(".qcols");if(!cols||!cols.offsetWidth)return;const W=cols.offsetWidth,H=cols.offsetHeight;
+ const key=W+"x"+H;if(key!==terrainKey){terrainKey=key;terrainD=contourPaths(W,H,W<700?7:9,W<700?16:18)}
+ const R=cols.getBoundingClientRect(),GR=G.getBoundingClientRect();const rel=el=>{const r=el.getBoundingClientRect();return[r.left-R.left,r.top-R.top,r.width,r.height]};
+ let clips="",groups="",holes="";
+ cols.querySelectorAll(".qc").forEach(q=>{const[x,y,w,h]=rel(q);const k=q.dataset.r;clips+=`<clipPath id="fa-tc-${k}"><rect x="${x}" y="${y}" width="${w}" height="${h}"/></clipPath>`;
+  groups+=`<g clip-path="url(#fa-tc-${k})" style="color:light-dark(var(--f-${k}),var(--c-${k}))"><use href="#fa-tpath"/></g>`;
+  q.querySelectorAll("h3 button,.qi,.qmore").forEach(el=>{if(el.closest("[hidden]"))return;const[a,b,c,e]=rel(el);if(c&&e)holes+=`<rect x="${a-10}" y="${b-4}" width="${c+20}" height="${e+8}" rx="8"/>`})});
+ let svg=G.querySelector(":scope>.terrain");if(!svg){G.insertAdjacentHTML("beforeend",'<svg class="terrain" aria-hidden="true" focusable="false"></svg>');svg=G.querySelector(":scope>.terrain")}
+ svg.style.left=(R.left-GR.left)+"px";svg.style.top=(R.top-GR.top)+"px";
+ svg.setAttribute("viewBox",`0 0 ${W} ${H}`);svg.setAttribute("width",W);svg.setAttribute("height",H);
+ svg.innerHTML=`<defs><path id="fa-tpath" d="${terrainD}"/>${clips}<filter id="fa-tblur" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="10"/></filter><mask id="fa-tmask" maskUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}"><rect width="${W}" height="${H}" fill="#fff"/><g fill="#262626" filter="url(#fa-tblur)">${holes}</g></mask></defs><g mask="url(#fa-tmask)" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round"><use href="#fa-tpath" style="color:var(--soft)" opacity=".35"/>${groups}</g>`}
+let terrainTm;function queueTerrain(){clearTimeout(terrainTm);terrainTm=setTimeout(drawTerrain,120)}
+function decorateGrid(){const G=document.getElementById("qgrid");if(!G)return;
+ G.querySelectorAll(".qi").forEach(b=>{if(b.querySelector(".srt"))return;const n=byId[b.dataset.id];const t=n&&TYP[n.t];if(t)b.insertAdjacentHTML("beforeend",`<span class="srq srt">, ${esc(t[0].toLowerCase())}</span>`)});
+ const cols=G.querySelector(".qcols");if(cols&&!G.querySelector(".qjump")){const order=["likely","whole","together","images","whose","tangible"];
+  const nav=document.createElement("nav");nav.className="qjump";nav.setAttribute("aria-label","Jump to a question");
+  nav.innerHTML=order.map(k=>{const q=G.querySelector(`#q-${k} h3 button`);return q?`<button type="button" data-jump="${k}">${esc(q.textContent.replace(/→/g,"").trim())}</button>`:""}).join("");
+  nav.addEventListener("click",e=>{const b=e.target.closest("[data-jump]");if(!b)return;const sec=document.getElementById("q-"+b.dataset.jump);if(!sec)return;
+   sec.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});const h=sec.querySelector("h3 button");if(h)h.focus({preventScroll:true})});
+  cols.before(nav)}
+ if(cols&&!cols._tro&&window.ResizeObserver){cols._tro=new ResizeObserver(queueTerrain);cols._tro.observe(cols);cols.querySelectorAll(".qc").forEach(q=>cols._tro.observe(q))}
+ drawTerrain()}
+decorateGrid();
+
+{const _mg=markGrid;markGrid=function(){const r=_mg.apply(this,arguments);queueTerrain();return r}}
 
 }
 </script>
