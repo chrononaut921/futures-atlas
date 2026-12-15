@@ -1059,6 +1059,34 @@ details.ego summary::after{content:" +";}details.ego[open] summary::after{conten
 .qstart2 .qroute{font-weight:600}
 .qstart2 .qroute,.qstart2 .qglance{white-space:nowrap}
 
+/* ===== Entry panel as an exhibit label (15 Dec) ===== */
+.panel[data-r]{--Q:light-dark(var(--F),var(--rc))}
+.panel[data-r] .pills,.panel[data-r] .pills *{color:var(--ink)!important}
+.panel[data-r] .pills{background:none!important}
+.panel[data-r] h2,.panel h2{background:none!important;color:var(--Q,var(--ink))!important;margin:6px 0 0!important;padding:16px 0 0!important;border-top:3px solid var(--Q,var(--ink));font:400 38px/1.05 var(--serif)!important;letter-spacing:-.01em;min-height:0!important}
+.panel[data-r] h2::after{display:none!important}
+.panel .when{font:italic 400 22px/1.2 var(--serif)!important;color:var(--soft)!important;margin:6px 0 20px!important}
+.panel .sum{font:400 19px/1.5 var(--serif)!important;color:var(--ink)}
+.panel .why{border-left:2px solid var(--Q,var(--line))!important}
+.panel .why b{font:italic 400 15px var(--serif)!important;color:var(--soft)!important;letter-spacing:0!important;text-transform:none!important}
+.panel .srcline span{font:italic 14px var(--serif)!important;letter-spacing:0!important;text-transform:none!important}
+.panel.sheet .pills{padding-right:96px!important}
+@media(max-width:760px){.panel h2{font-size:32px!important}}
+
+/* ===== Consistency: no typewriter capitals; labels in italic serif ===== */
+.qcolumn .qhead,.kick,.top .kick,.qc .qn .meta,.ego h4,.wmd,.dgt,.dgk,.dg .src b,.dg .lic,.dgzoom,.dgbox .x,details.ego summary,.figm,.dgcrumb,.dgcitebox summary,#lab .board .hint,.labpick .lg h4{font-family:var(--serif)!important;font-style:italic!important;text-transform:none!important;letter-spacing:0!important;font-weight:400!important}
+.top .kick,.kick,.dgt,.ego h4,details.ego summary,.dgcitebox summary,#lab .board .hint,.labpick .lg h4{font-size:15px!important}
+.dgk,.dg .lic,.dgzoom,.dgbox .x,.dgcrumb,.wmd,.dg .src b{font-size:14px!important}
+/* Tools heading on the same scale as Diagrams and Library */
+body[data-sub=tools] #hline{font-size:clamp(44px,4.2vw,58px)!important;line-height:1.05!important}
+.panel.sheet h2,.panel.sheet[data-r] h2,.panel:not(.sheet)[data-r] h2{margin-left:0!important;margin-right:0!important}
+.panel.sheet h2{margin-top:24px!important}
+.panel h2[tabindex="-1"]:focus,.panel h2:focus{outline:none!important}
+.panel.sheet h2,.panel.sheet[data-r] h2,.panel:not(.sheet)[data-r] h2,.panel h2{padding-left:0!important;padding-right:0!important}
+.panel h2{margin-bottom:14px!important}
+.panel h2+.when{margin-top:-2px!important}
+.panel details.fold>summary{font:italic 400 17px var(--serif)!important;letter-spacing:0!important;text-transform:none!important;color:var(--ink)!important}
+
 </style>
 <script>
 {
@@ -1978,7 +2006,7 @@ function drawLab(){const Wd=lsvg.clientWidth,H=lsvg.clientHeight;if(!Wd||!H)retu
 function renderLab(){const f=F[lf],p=f.parts[lp],ex=Array.isArray(p.ex)?p.ex[lt]:p.ex;
  lchips.innerHTML=LABTASK.map(([t,ids])=>`<div class="lg"><h4>${esc(t)}</h4><div class="lgc">${ids.map(id=>{const i=F.findIndex(x=>x.id===id),x=F[i];return `<button aria-pressed="${i===lf}" data-f="${i}" style="--rc:${RC[LABMETA[id][0]]}" title="${esc(LABMETA[id][1])}"><i class="rdot"></i>${x.name}</button>`}).join("")}</div></div>`).join("");
  const idn=N.find(n=>n.lab===f.id);
- linfo.innerHTML=`<h2 class="lname">${f.name}</h2>${idn?`<p class="lback"><a href="#idea/${idn.id}">About the idea: ${esc(idn.l)} →</a></p>`:""}<p class="ltag">${LABMETA[f.id][1]}. ${f.tag}</p>
+ linfo.innerHTML=`<h2 class="lname">${f.name}</h2>${idn?`<p class="lback"><a href="#idea/${idn.id}">About the idea: ${esc(idn.l)} →</a></p>`:""}<p class="ltag">${f.tag}</p>
   <div class="pchips">${f.parts.map((x,i)=>`<button aria-pressed="${i===lp}" data-p="${i}">${x.n}</button>`).join("")}</div>
   <div class="pbox"><h3>${p.n}</h3><p>${p.d}</p><p class="ask"><span>The question it asks</span>${p.q}</p>
   ${f.topics?`<div class="topics">Example topic: ${f.topics.map((t,i)=>`<button aria-pressed="${i===lt}" data-t="${i}">${t}</button>`).join("")}</div>`:""}
@@ -2024,6 +2052,7 @@ const LIB=[
 {id:"frm",k:"read",f:"Methods encyclopedia",l:"Futures Research Methodology 3.0",by:"Jerome Glenn & Theodore Gordon (eds.), Millennium Project",yr:"2009",d:"Thirty-nine chapters covering the main futures methods, from the Futures Wheel to cross-impact analysis.",a:["fwheel","glenn","crossimpact","morph","delphi"]},
 {id:"bellbook",k:"read",f:"Book",l:"Foundations of Futures Studies",by:"Wendell Bell, Transaction Publishers (2 vols)",yr:"1997",free:0,d:"A systematic account of the purposes, methods, knowledge claims and ethics of futures studies.",a:["bell","fs","tenets"]},
 {id:"vsi",k:"read",f:"Book",l:"The Future: A Very Short Introduction",by:"Jennifer Gidley, Oxford University Press",free:0,d:"A compact introduction to the history and ideas of futures studies.",a:["gidley","fs"]},
+{id:"tatf",k:"read",f:"Book",l:"Thinking about the Future: Guidelines for Strategic Foresight",by:"Andy Hines and Peter Bishop (eds), Hinesight",yr:"2007; 2nd ed. 2015",free:0,d:"115 practical guidelines drawn from three dozen senior foresight practitioners, ordered by the phases of a foresight project: framing, scanning, forecasting, visioning, planning and acting.",u:"https://www.andyhinesight.com/thinking-about-the-future-guidelines-for-strategic-foresight/",a:["stratfore","scan"]},
 {id:"imaginable",k:"read",f:"Book",l:"Imaginable",by:"Jane McGonigal, Spiegel & Grau / Bantam Press",yr:"2022",free:0,d:"A popular, hands-on introduction to futures thinking from the Institute for the Future: spotting signals of change and running short simulations of possible futures in your own imagination.",u:"https://www.penguin.co.uk/books/446896/imaginable-by-mcgonigal-jane/9781787635623",a:["iftf","xf","games","scan"]},
 {id:"walking",k:"read",f:"Anthology",l:"Walking the Clouds",by:"Grace Dillon (ed.), University of Arizona Press",yr:"2012",free:0,d:"The first anthology of Indigenous science fiction, which helped spread the term Indigenous futurisms (coined by Dillon in 2003).",u:"https://www.e-flux.com/journal/120/417043/taking-the-fiction-out-of-science-fiction-a-conversation-about-indigenous-futurisms/",a:["indfut","dillon"]},
 /* Learn */
@@ -2048,6 +2077,7 @@ const LIB=[
 {id:"superflux",k:"studio",f:"Design studio",l:"Superflux",by:"Anab Jain & Jon Ardern",where:"London, UK",d:"Studio for design-led foresight, experiential futures, immersive installations and speculative design, working with museums, governments and the UN. Dezeen Design Studio of the Year 2021.",u:"https://superflux.in/",a:["jain","specdesign","xf"]},
 {id:"situationlab",k:"studio",f:"Research unit and publisher",l:"Situation Lab",by:"Founded by Stuart Candy, with Jeff Watson",d:"Creative research unit and publisher behind The Thing From The Future and other public imagination tools.",u:"https://tec.mx/en/our-faculty/eaad/stuart-candy",a:["candy","thing","xf"]},
 /* Places */
+{id:"houstonfs",k:"place",f:"University programme",l:"Houston Foresight",by:"University of Houston",yr:"since 1974",where:"Houston, USA",d:"A master's and certificate programme in foresight, founded in 1974 at the University of Houston–Clear Lake; the university describes it as the longest-running master's programme in futures studies. It teaches Framework Foresight, a start-to-finish method for foresight projects published by Andy Hines and Peter Bishop in 2013.",u:"https://www.hdcs.uh.edu/programs/graduate/foresight",a:["stratfore","scan","scen","fs"]},
 {id:"hrcfs",k:"place",f:"Research centre",l:"Hawaii Research Center for Futures Studies",by:"University of Hawaiʻi at Mānoa",yr:"since 1971",where:"Honolulu, USA",d:"Home of the 'Manoa school' of futures studies associated with Jim Dator.",a:["hawaii","dator","schultz"]},
 {id:"iftfp",k:"place",f:"Research institute",l:"Institute for the Future",by:"IFTF",yr:"since 1968",where:"Palo Alto, USA",d:"One of the oldest futures organisations still working, founded as a spin-off from RAND.",u:"https://en.wikipedia.com/wiki/Institute_for_the_Future",a:["iftf","amara"]},
 {id:"ffrc",k:"place",f:"University centre",l:"Finland Futures Research Centre",by:"University of Turku",where:"Turku, Finland",d:"A university research centre set up in the same period as Finland's parliamentary Committee for the Future, as part of a national foresight system.",u:"https://eptanetwork.org/static-html/comparative-table/popupwindow/popup01/popup01_finland.html",a:["finland"]},
@@ -2197,7 +2227,7 @@ document.getElementById("startLink").addEventListener("click",()=>{select("new")
 document.getElementById("typeKey").innerHTML=["I","M","D","P"].map(k=>`<span>${shapeIcon(k)}${TYP[k][0]}</span>`).join("");
 /* Ideas | Tools switch */
 let sub="ideas";
-function setSub(s){sub=s;const H=document.getElementById("hline"),P=document.getElementById("hintro");const KK=document.getElementById("hkick");if(KK)KK.hidden=s==="tools";if(s==="tools"){H.textContent="Tools";P.textContent=`${F.length===16?"Sixteen":F.length===17?"Seventeen":F.length} widely used futures tools, explained step by step.`}else{H.innerHTML="Six questions <em>about the future</em>";P.innerHTML='Ideas and methods from across futures studies, sorted by the question they help answer. Missing something? <a class="sugg" href="https://tally.so/r/layNkV" target="_blank" rel="noopener">Suggest it</a>.'}document.body.classList.toggle("sub-tools",s==="tools");document.querySelectorAll("#subsw button").forEach(b=>b.setAttribute("aria-selected",b.dataset.s===s));
+function setSub(s){sub=s;document.body.dataset.sub=s;const H=document.getElementById("hline"),P=document.getElementById("hintro");const KK=document.getElementById("hkick");if(KK)KK.hidden=s==="tools";if(s==="tools"){H.textContent="Tools";P.textContent=`${F.length===16?"Sixteen":F.length===17?"Seventeen":F.length} widely used futures tools, explained step by step.`}else{H.innerHTML="Six questions <em>about the future</em>";P.innerHTML='Ideas and methods from across futures studies, sorted by the question they help answer. Missing something? <a class="sugg" href="https://tally.so/r/layNkV" target="_blank" rel="noopener">Suggest it</a>.'}document.body.classList.toggle("sub-tools",s==="tools");document.querySelectorAll("#subsw button").forEach(b=>b.setAttribute("aria-selected",b.dataset.s===s));
  if(s==="ideas")requestAnimationFrame(resize);else requestAnimationFrame(drawLab)}
 document.getElementById("subsw").addEventListener("click",e=>{const b=e.target.closest("button[data-s]");if(b)location.hash=b.dataset.s==="tools"?"#tool/"+F[lf].id:(sel&&byId[sel]?"#idea/"+sel:"#ideas")});
 /* Library: List | World */
